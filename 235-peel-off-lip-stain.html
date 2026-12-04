@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Peel-Off Lip Stain &amp; Liner — paint it on, wait the full 10–15 minutes, peel it off. Colour that lasts up to 12 hours. $12.99 with free shipping to the USA, UAE &amp; Saudi Arabia and PayPal Buyer Protection.">
+<link rel="icon" href="data:,">
+<title>Peel-Off Lip Stain — $12.99, Free Shipping to USA, UAE &amp; Saudi Arabia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;family=Jost:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf8f6;
+    --surface:#ffffff;
+    --surface-2:#f9ecec;
+    --ink:#33202a;
+    --ink-soft:#6f5561;
+    --line:#ecd9dc;
+    --berry:#8e2a46;
+    --berry-deep:#6d1f35;
+    --rose:#c4576f;
+    --rose-soft:#fbeef0;
+    --gold:#d9a441;
+    --sage:#5f7d5a;
+    --sage-soft:#edf2e9;
+    --dark-band:#33151f;
+    --dark-band-ink:#f7e8ec;
+    --radius:18px;
+    --shadow:0 18px 40px -18px rgba(109,31,53,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1e1216;
+      --surface:#2b1a20;
+      --surface-2:#241419;
+      --ink:#f6e9ed;
+      --ink-soft:#d3b3bd;
+      --line:#4a2c36;
+      --berry:#e88aa5;
+      --berry-deep:#f0a9bc;
+      --rose:#e88aa5;
+      --rose-soft:#38202a;
+      --sage:#a9bd97;
+      --sage-soft:#2c3324;
+      --dark-band:#140a0e;
+      --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Jost",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea,a.btn{min-height:2.75rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  .announce{background:var(--berry-deep);color:#fdeef2;text-align:center;font-size:.88rem;font-weight:600;letter-spacing:.02em;padding:9px 16px}
+  @media (prefers-color-scheme: dark){.announce{background:#4a1626}}
+  .announce span{opacity:.78;font-weight:500}
+
+  .hero{padding:34px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}}
+  .gallery-main{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface-2)}
+  .gallery-main img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .gallery-main img[hidden]{display:none}
+  .gallery-main video{width:100%;aspect-ratio:1/1;object-fit:contain;background:#140a0e;display:block}
+  .gallery-main video[hidden]{display:none}
+  .video-chip{position:absolute;top:12px;left:12px;z-index:2;display:none;align-items:center;gap:7px;background:rgba(20,10,14,.82);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;pointer-events:none}
+  .video-chip i{width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;display:inline-block}
+  .gallery-main.video-mode .video-chip{display:inline-flex}
+  .gallery-cap{margin:10px 2px 0;font-size:.9rem;font-weight:600;color:var(--berry)}
+  .thumbs{display:flex;gap:10px;margin-top:12px}
+  .thumbs button{position:relative;flex:1;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--surface-2);cursor:pointer;min-height:0}
+  .thumbs button img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .play-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .play-badge span{width:36px;height:36px;border-radius:50%;background:rgba(109,31,53,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .play-badge i{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px;display:block}
+  .thumbs button.active{border-color:var(--berry)}
+  .thumbs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--rose-soft);color:var(--berry);font-weight:700;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--rose);display:inline-block}
+  h1{font-size:clamp(2rem,5.2vw,3.1rem);font-weight:800;margin:16px 0 12px}
+  h1 em{font-style:italic;color:var(--berry)}
+  .sub{font-size:1.08rem;color:var(--ink-soft);margin:0 0 18px;max-width:34rem}
+  .rating-line{display:flex;align-items:center;gap:10px;font-size:.94rem;color:var(--ink-soft);font-weight:500;margin-bottom:18px}
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .price{font-family:"Playfair Display",serif;font-size:2.3rem;font-weight:800}
+  .save-badge{background:var(--berry);color:#fff;font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+  @media (prefers-color-scheme: dark){.save-badge{color:#2b0d18}}
+  .ship-note{font-size:.92rem;color:var(--ink-soft);margin:0 0 16px}
+  .ship-note strong{color:var(--berry)}
+
+  .demo-video{margin:4px 0 22px;max-width:300px}
+  .demo-video .frame{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface-2);aspect-ratio:9/16}
+  .demo-video video{width:100%;height:100%;display:block;object-fit:cover}
+  .demo-video .cap{margin:9px 2px 0;font-size:.88rem;font-weight:600;color:var(--berry)}
+  @media(max-width:899px){.demo-video{margin-left:auto;margin-right:auto}.demo-video .cap{text-align:center}}
+
+  .shade-picker{margin:0 0 20px}
+  .shade-picker .lbl{font-size:.84rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .shade-picker .lbl b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.95rem}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .swatch{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:3px;background:transparent;cursor:pointer;min-height:46px}
+  .swatch span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+  .swatch.active{border-color:var(--berry)}
+  .swatch:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .wait-note{display:flex;gap:12px;align-items:flex-start;background:#fdf3d7;border:1.5px solid var(--gold);border-radius:14px;padding:13px 15px;font-size:.95rem;margin-bottom:22px;color:#5c4510}
+  @media (prefers-color-scheme: dark){.wait-note{background:#38300f;color:#f3df9e}}
+  .wait-note svg{flex:0 0 auto;margin-top:2px}
+  .wait-note b{font-weight:700}
+
+  .cta{display:flex;flex-direction:column;gap:10px}
+  @media(min-width:560px){.cta{flex-direction:row}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:1.02rem;border-radius:14px;padding:14px 26px;cursor:pointer;border:0;transition:transform .15s ease, background .15s ease;text-align:center;font-family:inherit}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--berry);color:#fff;box-shadow:0 12px 24px -10px rgba(142,42,70,.55);flex:1}
+  .btn-primary:hover{background:var(--berry-deep)}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#2b0d18}.btn-primary:hover{background:#e88aa5}}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .trust{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:.8rem;font-weight:500;color:var(--ink-soft)}
+  .trust svg{margin:0 auto 6px}
+  .trust b{display:block;color:var(--ink);font-size:.86rem;font-weight:700}
+
+  .riskfree{padding:40px 0 6px}
+  .risk-card{background:var(--sage-soft);border:1.5px solid var(--sage);border-radius:22px;padding:28px 26px;display:grid;gap:20px}
+  @media(min-width:820px){.risk-card{grid-template-columns:.85fr 1.15fr;align-items:center;padding:34px 38px}}
+  .risk-card h2{font-size:1.55rem}
+  .risk-card p{color:var(--ink-soft);margin:8px 0 0}
+  .risk-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .risk-list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.95rem}
+  .risk-list svg{flex:0 0 auto;margin-top:2px}
+  .risk-list b{color:var(--ink)}
+
+  .pain{padding:44px 0 6px}
+  .pain-card{background:var(--dark-band);color:var(--dark-band-ink);border-radius:22px;padding:30px 26px;display:grid;gap:22px}
+  @media(min-width:820px){.pain-card{grid-template-columns:.9fr 1.1fr;align-items:center;padding:38px 40px}}
+  .pain-card h2{font-size:1.6rem;color:#fff}
+  .pain-card p{color:#dcbfc9;margin:8px 0 0}
+  .pain-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .pain-list li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:.95rem}
+  .pain-list .x{color:#ff9db4;font-weight:900}
+  .pain-list .check{color:#b7d39a;font-weight:900}
+
+  section{padding:52px 0 6px}
+  .sec-head{max-width:640px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin-bottom:8px}
+  .sec-head p{color:var(--ink-soft);margin:0}
+  .steps{display:grid;gap:16px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .step img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .step-body{padding:18px 20px 20px}
+  .step-num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--berry);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){.step-num{color:#2b0d18}}
+  .step h3{font-size:1.12rem;margin-bottom:6px}
+  .step p{margin:0;color:var(--ink-soft);font-size:.94rem}
+  .step p b{color:var(--berry)}
+
+  .benefits{display:grid;gap:14px}
+  @media(min-width:700px){.benefits{grid-template-columns:1fr 1fr}}
+  .benefit{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .benefit .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--rose-soft);display:flex;align-items:center;justify-content:center}
+  .benefit h3{font-size:1.05rem;margin-bottom:4px;font-family:"Jost",sans-serif;font-weight:700}
+  .benefit p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+  .shades{display:grid;gap:14px}
+  @media(min-width:700px){.shades{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.shades{grid-template-columns:repeat(4,1fr)}}
+  .shade-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;font:inherit;color:inherit;width:100%}
+  .shade-card:hover{border-color:var(--rose)}
+  .shade-card.selected{border-color:var(--berry);box-shadow:var(--shadow)}
+  .shade-card .chip{width:100%;height:64px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(0,0,0,.08)}
+  .shade-card h3{font-size:1.08rem;margin-bottom:4px}
+  .shade-card p{margin:0;color:var(--ink-soft);font-size:.9rem}
+  .shade-card .pick{margin-top:12px;font-weight:700;font-size:.86rem;color:var(--berry)}
+
+  .bundles{display:grid;gap:14px}
+  @media(min-width:820px){.bundles{grid-template-columns:repeat(3,1fr)}}
+  .bundle{position:relative;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 20px;cursor:pointer;font:inherit;color:inherit;width:100%}
+  .bundle:hover{border-color:var(--rose)}
+  .bundle.selected{border-color:var(--berry);box-shadow:var(--shadow)}
+  .bundle .tag{position:absolute;top:-12px;right:16px;background:var(--berry);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  @media (prefers-color-scheme: dark){.bundle .tag{color:#2b0d18}}
+  .bundle h3{font-size:1.1rem;margin-bottom:2px}
+  .bundle .per{color:var(--ink-soft);font-size:.88rem;margin:0 0 12px}
+  .bundle .b-price{font-family:"Playfair Display",serif;font-size:1.9rem;font-weight:800}
+  .bundle .b-was{color:var(--ink-soft);text-decoration:line-through;font-weight:500;margin-left:8px}
+  .bundle ul{margin:12px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--ink-soft);display:grid;gap:5px}
+  .bundle ul li::before{content:"✓ ";color:var(--sage);font-weight:900}
+  .bundle:disabled{opacity:.55;cursor:not-allowed}
+  .bundle:disabled:hover{border-color:var(--line)}
+  .bundle .soon{margin:12px 0 0;font-weight:700;font-size:.9rem;color:var(--berry);letter-spacing:.03em}
+
+  .specs{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .specs div{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;font-size:.94rem}
+  .specs div:nth-child(odd){background:var(--surface-2)}
+  .specs dt{font-weight:700}
+  .specs dd{margin:0;color:var(--ink-soft);text-align:right}
+
+  .faq{display:grid;gap:10px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+  summary{font-weight:700;cursor:pointer;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--berry);font-weight:900}
+  details[open ] summary::after{content:"–"}
+  details p{margin:0 0 14px;color:var(--ink-soft);font-size:.95rem}
+
+  .order-grid{display:grid;gap:22px}
+  @media(min-width:900px){.order-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:14px}
+  form h3{font-size:1.25rem}
+  label{font-size:.86rem;font-weight:700;display:grid;gap:6px}
+  input,select,textarea{font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(217,164,65,.55);border-color:var(--gold)}
+  .two{display:grid;gap:14px}
+  @media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+  .summary{background:var(--dark-band);color:var(--dark-band-ink);border-radius:var(--radius);padding:24px}
+  .summary h3{color:#fff;font-size:1.25rem;margin-bottom:16px}
+  .summary .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:.95rem}
+  .summary .row span:first-child{color:#dcbfc9}
+  .summary .total{border-bottom:0;font-size:1.15rem;font-weight:700;color:#fff;padding-top:14px}
+  .summary .total span:first-child{color:#fff}
+  .summary .free{color:#b7d39a;font-weight:700}
+  .pay-note{font-size:.86rem;color:#dcbfc9;margin:14px 0 0}
+  .success{display:none;background:var(--sage-soft);border:1.5px solid var(--sage);border-radius:var(--radius);padding:22px;margin-top:18px}
+  .success.show{display:block}
+  .success h3{color:var(--sage);margin-bottom:8px}
+  .success code{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-weight:700}
+  .success .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-paypal{background:#0070ba;color:#fff;width:100%;margin:6px 0 10px}
+  .btn-paypal:hover{background:#005ea6}
+  .btn-small{padding:10px 18px;font-size:.92rem;min-height:2.75rem}
+  .err{color:#c0392b;font-size:.85rem;font-weight:700;display:none}
+  .err.show{display:block}
+  @media (prefers-color-scheme: dark){.err{color:#ff9d8a}}
+
+  footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 110px;color:var(--ink-soft);font-size:.88rem}
+  @media(min-width:900px){footer{padding-bottom:30px}}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(51,32,42,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sticky-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .sticky .sp{font-family:"Playfair Display",serif;font-weight:800;font-size:1.3rem;white-space:nowrap}
+  .sticky .btn{flex:1}
+  @media(min-width:900px){.sticky{display:none}}
+</style>
+</head>
+<body>
+
+<div class="announce">FREE shipping to the USA, UAE &amp; Saudi Arabia <span>· PayPal Buyer Protection on every order · 30-day returns</span></div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="gallery-main video-mode">
+          <video id="mainVideo" src="lipstain-demo.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" poster="lipstain-peel.jpg" aria-label="Demo video: the peel-off lip stain being painted on, set, and peeled off to reveal the colour"></video>
+          <img id="mainImg" src="lipstain-hero.jpg" alt="Peel-off lip liner and stain tube in Rose Mauve with its applicator wand and a colour swatch" hidden="">
+          <span class="video-chip"><i></i> Demo video</span>
+        </div>
+        <div class="thumbs" role="group" aria-label="Demo video and product photos">
+          <button type="button" class="active" data-video="1" aria-label="Play the demo video"><img src="lipstain-peel.jpg" alt=""><span class="play-badge"><span><i></i></span></span></button>
+          <button type="button" data-src="lipstain-hero.jpg" data-alt="Peel-off lip liner and stain tube in Rose Mauve with its applicator wand and a colour swatch"><img src="lipstain-hero.jpg" alt=""></button>
+          <button type="button" data-src="lipstain-peel.jpg" data-alt="Close-up of the dried stain being peeled off the lips to reveal the colour underneath"><img src="lipstain-peel.jpg" alt=""></button>
+          <button type="button" data-src="lipstain-nude.jpg" data-alt="Peel-off lip stain and liner tube in Nude Peach with applicator and swatch"><img src="lipstain-nude.jpg" alt=""></button>
+          <button type="button" data-src="lipstain-red.jpg" data-alt="Peel-off lip liner tube in Soft Red with applicator and red swatches"><img src="lipstain-red.jpg" alt=""></button>
+        </div>
+        <p class="gallery-cap">Watch the peel in the demo video above — paint it on, wait, peel it off. Tap any photo to see it up close.</p>
+      </div>
+
+      <div>
+        <span class="pill"><i></i> The peel-off stain everyone is filming</span>
+        <h1>Paint it on. Peel it off. <em>Colour that stays.</em></h1>
+        <p class="sub">This is the peel-off lip liner &amp; stain from the videos: you paint it on like a gloss, let it set, peel the film away — and the colour underneath stays put for up to 12 hours, through coffee, lunch and everything after.</p>
+        <div class="rating-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+          <span>One application in the morning — no reapplying, no lipstick on your cup</span>
+        </div>
+        <div class="price-row">
+          <span class="price" id="heroPrice">$12.99</span>
+          <span class="save-badge">FREE SHIPPING</span>
+        </div>
+        <p class="ship-note"><strong>Free shipping</strong> to the USA, UAE &amp; Saudi Arabia · UAE 5–9 days · Saudi Arabia 10–18 days · USA 15–23 days</p>
+
+        <div class="shade-picker">
+          <p class="lbl">Your shade: <b id="shadeNameHero">01 · Rose Mauve</b></p>
+          <div class="swatches" role="group" aria-label="Choose a shade">
+            <button type="button" class="swatch active" data-shade="01 · Rose Mauve" aria-label="Shade 01 Rose Mauve"><span style="background:#9e3a54"></span></button>
+            <button type="button" class="swatch" data-shade="02 · Nude Peach" aria-label="Shade 02 Nude Peach"><span style="background:#cf8a72"></span></button>
+            <button type="button" class="swatch" data-shade="03 · Soft Red" aria-label="Shade 03 Soft Red"><span style="background:#b23a48"></span></button>
+            <button type="button" class="swatch" data-shade="04 · Cocoa Brown" aria-label="Shade 04 Cocoa Brown"><span style="background:#7a4a3a"></span></button>
+          </div>
+        </div>
+
+        <div class="wait-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+          <span><b>The one rule that matters:</b> wait the <b>full 10–15 minutes</b> before peeling. Peel too early and the colour comes off patchy — wait the full time and it peels clean, with an even stain.</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#order">Get yours — <span class="cta-price">$12.99</span></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <b>PayPal Buyer Protection</b>Covered on every order
+          </div>
+          <div class="trust">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+            <b>30-day returns</b>Changed your mind? Easy
+          </div>
+          <div class="trust">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3V6a1 1 0 0 1 1-1h10v13"></path><path d="M14 9h4l3 4v5h-2"></path><circle cx="7.5" cy="18" r="1.8"></circle><circle cx="16.5" cy="18" r="1.8"></circle></svg>
+            <b>Free shipping</b>USA, UAE &amp; Saudi Arabia
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK-FREE -->
+  <div class="riskfree">
+    <div class="risk-card">
+      <div>
+        <h2>Loved in the videos — risk-free to try</h2>
+        <p>One tube is $12.99 with free shipping, and your purchase is protected twice over, so there's nothing to lose by trying the peel for yourself.</p>
+      </div>
+      <ul class="risk-list">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span><b>PayPal Buyer Protection.</b> You pay only through PayPal itself, and every order is covered by PayPal Buyer Protection.</span>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span><b>30-day returns.</b> Wrong shade, changed your mind, or it arrives damaged? You have 30 days to return it or get it replaced or refunded.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PAIN / PROMISE -->
+  <div class="pain">
+    <div class="pain-card">
+      <div>
+        <h2>Sound familiar?</h2>
+        <p>Regular lipstick looks great for about twenty minutes. Then real life happens.</p>
+      </div>
+      <ul class="pain-list">
+        <li><span class="x">✕</span><span>Your colour is on your coffee cup, your water bottle, your sandwich — everywhere except your lips.</span></li>
+        <li><span class="x">✕</span><span>By lunch it's faded to a ring around the edge of your lips.</span></li>
+        <li><span class="x">✕</span><span>You're reapplying in every mirror, lift and car window you pass.</span></li>
+        <li><span class="check">✓</span><span><strong>With the peel-off stain:</strong> the colour is a stain, not a layer sitting on top — so there's nothing to transfer, smudge or top up for up to 12 hours.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>Three steps, once in the morning. The middle one is the secret — don't rush it.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <img src="lipstain-red.jpg" alt="Peel-off lip liner tube with the applicator wand ready to paint on">
+        <div class="step-body">
+          <span class="step-num">1</span>
+          <h3>Paint it on</h3>
+          <p>Trace your lip line with the applicator, then fill in. It goes on dark and glossy — that's normal, it's the film forming. Work on dry, clean lips for the most even result.</p>
+        </div>
+      </article>
+      <article class="step">
+        <img src="lipstain-hero.jpg" alt="Peel-off lip liner and stain tube in Rose Mauve">
+        <div class="step-body">
+          <span class="step-num">2</span>
+          <h3>Wait the full 10–15 minutes</h3>
+          <p><b>This step decides everything.</b> Let the film dry completely — the full 10–15 minutes. Keep your lips relaxed and don't press them together while it sets.</p>
+        </div>
+      </article>
+      <article class="step">
+        <img src="lipstain-peel.jpg" alt="The dried film being peeled away to reveal the stained colour underneath">
+        <div class="step-body">
+          <span class="step-num">3</span>
+          <h3>Peel it off</h3>
+          <p>Lift an edge and peel the film away (the little tweezer in the box helps). Underneath: an even, natural-looking stain that lasts up to 12 hours. Add gloss or balm on top if you like shine.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section>
+    <div class="sec-head">
+      <h2>Why it replaced the lipstick bag</h2>
+      <p>It's a liner and a stain in one tube — definition and all-day colour in a single step.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></div>
+        <div><h3>Up to 12 hours of colour</h3><p>Apply once in the morning and the stain stays through drinks, meals and a full day out — no touch-up tube in your bag.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+        <div><h3>Nothing to transfer</h3><p>Once the film is peeled off, the colour is a stain on your lips — not a coating that can rub off on cups, glasses or collars.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg></div>
+        <div><h3>Liner + stain in one</h3><p>The fine applicator draws a clean lip line first, then fills — so you get the defined edge of a liner with the staying power of a stain.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--berry)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"></path><path d="M2 7h20v5H2z"></path><path d="M12 22V7"></path><path d="M12 7a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 7a3 3 0 1 0-3-3c0 2 3 3 3 3z"></path></svg></div>
+        <div><h3>Feels like nothing</h3><p>After the peel there's no heavy, drying layer left behind — just colour. Wear it bare for a natural tint, or add your favourite gloss over the top.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHADES -->
+  <section id="shades">
+    <div class="sec-head">
+      <h2>Pick your shade</h2>
+      <p>Four shades, from an everyday nude to a deeper evening brown. Tap one to select it for your order — you can change it in the order form, too.</p>
+    </div>
+    <div class="shades" role="group" aria-label="Shade options">
+      <button type="button" class="shade-card selected" data-shade="01 · Rose Mauve">
+        <div class="chip" style="background:#9e3a54"></div>
+        <h3>01 · Rose Mauve</h3>
+        <p>The one in the videos — a deep rose that reads like your lips, but better. The everyday favourite.</p>
+        <p class="pick">Selected for your order ✓</p>
+      </button>
+      <button type="button" class="shade-card" data-shade="02 · Nude Peach">
+        <div class="chip" style="background:#cf8a72"></div>
+        <h3>02 · Nude Peach</h3>
+        <p>A soft, warm nude with a peachy lift. The no-makeup makeup shade.</p>
+        <p class="pick">Tap to select</p>
+      </button>
+      <button type="button" class="shade-card" data-shade="03 · Soft Red">
+        <div class="chip" style="background:#b23a48"></div>
+        <h3>03 · Soft Red</h3>
+        <p>A wearable red — all the confidence of a red lip, in a stain that won't end up on your glass.</p>
+        <p class="pick">Tap to select</p>
+      </button>
+      <button type="button" class="shade-card" data-shade="04 · Cocoa Brown">
+        <div class="chip" style="background:#7a4a3a"></div>
+        <h3>04 · Cocoa Brown</h3>
+        <p>A rich cocoa liner shade — beautiful on its own, and the perfect defined edge under gloss.</p>
+        <p class="pick">Tap to select</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="bundles">
+    <div class="sec-head">
+      <h2>One shade, or the set?</h2>
+      <p>Most people start with one — and come back for the others. Bundles ship free to the USA, UAE &amp; Saudi Arabia, too. Mix shades: just tell us in the order note.</p>
+    </div>
+    <div class="bundles" role="group" aria-label="Bundle options">
+      <button type="button" class="bundle selected" data-qty="1" data-price="12.99" data-label="1 × Peel-Off Lip Stain">
+        <h3>Just One</h3>
+        <p class="per">Try the peel in your shade</p>
+        <span class="b-price">$12.99</span>
+        <ul><li>1 peel-off lip stain tube</li><li>Peel tweezer included</li><li>Free shipping</li></ul>
+      </button>
+      <button type="button" class="bundle" data-qty="2" data-price="23.99" data-label="2 × Peel-Off Lip Stains" disabled="" aria-disabled="true">
+        <span class="tag">Most popular</span>
+        <h3>Two Shades</h3>
+        <p class="per">Only $12.00 each</p>
+        <span class="b-price">$23.99</span><span class="b-was">$25.98</span>
+        <ul><li>2 peel-off lip stain tubes</li><li>Save $1.99 vs. two singles</li><li>Mix any two shades</li><li>Free shipping</li></ul>
+        <p class="soon">Coming soon</p>
+      </button>
+      <button type="button" class="bundle" data-qty="3" data-price="32.99" data-label="3 × Peel-Off Lip Stains" disabled="" aria-disabled="true">
+        <span class="tag">Best value</span>
+        <h3>Three Shades</h3>
+        <p class="per">Only $11.00 each</p>
+        <span class="b-price">$32.99</span><span class="b-was">$38.97</span>
+        <ul><li>3 peel-off lip stain tubes</li><li>Save $5.98 vs. three singles</li><li>Mix any three shades</li><li>Free shipping</li></ul>
+        <p class="soon">Coming soon</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- SPECS + DELIVERY -->
+  <section>
+    <div class="sec-head"><h2>Good to know</h2></div>
+    <dl class="specs">
+      <div><dt>What it is</dt><dd>Peel-off lip liner &amp; stain, 3.5 ml tube</dd></div>
+      <div><dt>Wear time</dt><dd>Up to 12 hours per application</dd></div>
+      <div><dt>Setting time</dt><dd>Wait the full 10–15 minutes before peeling</dd></div>
+      <div><dt>Shades</dt><dd>01 Rose Mauve · 02 Nude Peach · 03 Soft Red · 04 Cocoa Brown</dd></div>
+      <div><dt>In the box</dt><dd>1 × lip stain tube + peel tweezer (per tube)</dd></div>
+      <div><dt>Shipping</dt><dd>Free to USA, UAE &amp; Saudi Arabia</dd></div>
+      <div><dt>Delivery — UAE</dt><dd>5–9 days, tracked</dd></div>
+      <div><dt>Delivery — Saudi Arabia</dt><dd>10–18 days, tracked</dd></div>
+      <div><dt>Delivery — USA</dt><dd>15–23 days, tracked — our slowest route, please plan ahead</dd></div>
+      <div><dt>Returns</dt><dd>30 days, no fuss</dd></div>
+      <div><dt>Payment</dt><dd>PayPal — Buyer Protection included</dd></div>
+    </dl>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sec-head"><h2>Questions, answered</h2></div>
+    <div class="faq">
+      <details>
+        <summary>How long does the colour really last?</summary>
+        <p>Up to 12 hours from one application, as long as you let the film set for the full 10–15 minutes before peeling. Very oily foods can fade any stain faster, but normal eating and drinking won't shift it.</p>
+      </details>
+      <details>
+        <summary>What happens if I peel it off too early?</summary>
+        <p>The colour comes away uneven and patchy, because the stain hasn't had time to develop. If that happens, just reapply and wait the full 10–15 minutes this time — patience is genuinely the whole trick with this product.</p>
+      </details>
+      <details>
+        <summary>Does it work as a lip liner, or only a full stain?</summary>
+        <p>Both. Trace just the lip line for a long-lasting liner effect, or fill the whole lip for a full stain. The applicator is fine enough for a clean edge.</p>
+      </details>
+      <details>
+        <summary>How long does delivery take?</summary>
+        <p>Shipping is free to all three countries. UAE orders arrive in 5–9 days and Saudi Arabia in 10–18 days. USA delivery is our slowest route at 15–23 days — we say that upfront so you can plan around it. Every order is tracked.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Securely with PayPal, so your purchase is covered by PayPal Buyer Protection. Place your order below and you'll get the PayPal payment button right away — you only pay through PayPal itself, never by card on a random page.</p>
+      </details>
+      <details>
+        <summary>What if I pick the wrong shade, or change my mind?</summary>
+        <p>You have 30 days. If the shade isn't right, it arrives damaged, or you simply change your mind, contact us within 30 days and we'll arrange a return, replacement or refund.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="sec-head">
+      <h2>Order your lip stain</h2>
+      <p>Fill in your details and place the order — then pay securely on PayPal right away using the payment button. No payment is taken on this page.</p>
+    </div>
+    <div class="order-grid">
+      <form id="orderForm" novalidate="">
+        <h3>Delivery details</h3>
+        <div class="two">
+          <label>Full name
+            <input type="text" name="name" autocomplete="name" placeholder="e.g. Sarah Ahmed" required="">
+          </label>
+          <label>Email (for your PayPal link)
+            <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required="">
+          </label>
+        </div>
+        <div class="two">
+          <label>Country
+            <select name="country" id="countrySel" required="">
+              <option value="">Select country…</option>
+              <option value="United States" data-days="15–23 days">United States</option>
+              <option value="United Arab Emirates" data-days="5–9 days">United Arab Emirates</option>
+              <option value="Saudi Arabia" data-days="10–18 days">Saudi Arabia</option>
+              <option value="Other" data-days="To be confirmed by email">Other</option>
+            </select>
+          </label>
+          <label>City
+            <input type="text" name="city" autocomplete="address-level2" placeholder="Your city" required="">
+          </label>
+        </div>
+        <div class="two">
+          <label>Shade
+            <select name="shade" id="shadeSel" required="">
+              <option>01 · Rose Mauve</option>
+              <option>02 · Nude Peach</option>
+              <option>03 · Soft Red</option>
+              <option>04 · Cocoa Brown</option>
+            </select>
+          </label>
+          <label>Note (optional)
+            <input type="text" name="note" placeholder="For bundles: list your shades here">
+          </label>
+        </div>
+        <label>Full delivery address
+          <textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, apartment, postal code" required=""></textarea>
+        </label>
+        <p class="err" id="formErr">Please fill in your name, a valid email, country, city and address so we can deliver your lip stain.</p>
+        <button type="submit" class="btn btn-primary" style="width:100%">Place my order — <span class="cta-price">$12.99</span></button>
+      </form>
+
+      <aside>
+        <div class="summary" aria-live="polite">
+          <h3>Your order</h3>
+          <div class="row"><span>Item</span><strong id="sumLabel">1 × Peel-Off Lip Stain</strong></div>
+          <div class="row"><span>Shade</span><span id="sumShade">01 · Rose Mauve</span></div>
+          <div class="row"><span>Shipping</span><span class="free">FREE — USA, UAE &amp; Saudi Arabia</span></div>
+          <div class="row"><span>Delivery</span><span id="sumDelivery">Select your country in the form</span></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">$12.99</span></div>
+          <p class="pay-note">You pay nothing on this page. Place your order and pay securely on PayPal with the payment button — then your stain is prepared and shipped. Covered by PayPal Buyer Protection and our 30-day returns.</p>
+        </div>
+        <div class="success" id="successBox" role="status">
+          <h3>Order placed — thank you!</h3>
+          <p id="successMsg">Your order code is <code id="orderCode">LIP-0000</code>. Tap the PayPal button below to pay securely and complete your order.</p>
+          <!-- To connect payment: paste the PayPal payment link into PAYPAL_PAYMENT_LINK in the script at the bottom of this page. -->
+          <a id="payBtn" class="btn btn-paypal" href="#" style="width:100%">Pay with PayPal — <span id="payBtnPrice">$12.99</span></a>
+          <p id="payNote" style="display:none;margin:0 0 12px;font-size:.92rem">Our PayPal checkout link for this order is being prepared — we'll email it to you at the address in your order so you can pay securely through PayPal. Keep your order code handy.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost btn-small" id="copyBtn">Copy order details</button>
+            <button type="button" class="btn btn-ghost btn-small" id="dlBtn">Download order slip</button>
+          </div>
+          <p id="copyMsg" style="margin:10px 0 0;font-size:.88rem;font-weight:700;color:var(--sage)"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Peel-Off Lip Stain</strong> — paint it on, wait the full 10–15 minutes, peel it off, and get on with your day. Questions about an order? Reply to your order email and we'll help.</p>
+  </footer>
+</main>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky">
+  <div class="sticky-in">
+    <div><span class="sp cta-price">$12.99</span></div>
+    <a class="btn btn-primary" href="#order">Get yours</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Payment link: paste the PayPal payment link between the quotes to connect the Pay with PayPal button. */
+  var PAYPAL_PAYMENT_LINK = 'https://www.paypal.com/ncp/payment/PXJ8HDQTHJ6GW';
+
+  var mainImg = document.getElementById('mainImg');
+  var mainVideo = document.getElementById('mainVideo');
+  var galleryMain = document.querySelector('.gallery-main');
+  var thumbs = document.querySelectorAll('.thumbs button');
+  function showVideo(){
+    mainImg.hidden = true;
+    mainVideo.hidden = false;
+    galleryMain.classList.add('video-mode');
+    var p = mainVideo.play();
+    if (p && p.catch) { p.catch(function(){}); }
+  }
+  function showPhoto(src, alt){
+    mainVideo.pause();
+    mainVideo.hidden = true;
+    mainImg.hidden = false;
+    galleryMain.classList.remove('video-mode');
+    mainImg.src = src;
+    mainImg.alt = alt;
+  }
+  thumbs.forEach(function(b){
+    b.addEventListener('click', function(){
+      thumbs.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      if (b.getAttribute('data-video')) { showVideo(); }
+      else { showPhoto(b.getAttribute('data-src'), b.getAttribute('data-alt')); }
+    });
+  });
+
+  var state = { qty: 1, price: 12.99, label: '1 × Peel-Off Lip Stain', shade: '01 · Rose Mauve' };
+  var heroPrice = document.getElementById('heroPrice');
+  var sumLabel = document.getElementById('sumLabel');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumShade = document.getElementById('sumShade');
+  var sumDelivery = document.getElementById('sumDelivery');
+  var shadeNameHero = document.getElementById('shadeNameHero');
+  var shadeSel = document.getElementById('shadeSel');
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+  function render(){
+    heroPrice.textContent = fmt(state.price);
+    sumLabel.textContent = state.label;
+    sumTotal.textContent = fmt(state.price);
+    sumShade.textContent = state.shade + (state.qty > 1 ? ' (mix in note)' : '');
+    shadeNameHero.textContent = state.shade;
+    document.querySelectorAll('.cta-price').forEach(function(el){ el.textContent = fmt(state.price); });
+  }
+  function setShade(shade){
+    state.shade = shade;
+    shadeSel.value = shade;
+    document.querySelectorAll('.swatch').forEach(function(s){
+      s.classList.toggle('active', s.getAttribute('data-shade') === shade);
+    });
+    document.querySelectorAll('.shade-card').forEach(function(c){
+      var on = c.getAttribute('data-shade') === shade;
+      c.classList.toggle('selected', on);
+      c.querySelector('.pick').textContent = on ? 'Selected for your order ✓' : 'Tap to select';
+    });
+    render();
+  }
+  document.querySelectorAll('.swatch').forEach(function(s){
+    s.addEventListener('click', function(){ setShade(s.getAttribute('data-shade')); });
+  });
+  document.querySelectorAll('.shade-card').forEach(function(c){
+    c.addEventListener('click', function(){ setShade(c.getAttribute('data-shade')); });
+  });
+  shadeSel.addEventListener('change', function(){ setShade(shadeSel.value); });
+
+  document.querySelectorAll('.bundle').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.bundle').forEach(function(x){ x.classList.remove('selected'); });
+      b.classList.add('selected');
+      state.qty = parseInt(b.getAttribute('data-qty'), 10);
+      state.price = parseFloat(b.getAttribute('data-price'));
+      state.label = b.getAttribute('data-label');
+      render();
+    });
+  });
+
+  var countrySel = document.getElementById('countrySel');
+  countrySel.addEventListener('change', function(){
+    var opt = countrySel.options[countrySel.selectedIndex];
+    var days = opt ? opt.getAttribute('data-days') : '';
+    sumDelivery.textContent = days ? (days + ', tracked') : 'Select your country in the form';
+  });
+  render();
+
+  var form = document.getElementById('orderForm');
+  var err = document.getElementById('formErr');
+  var successBox = document.getElementById('successBox');
+  var orderCodeEl = document.getElementById('orderCode');
+  var lastOrderText = '';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fd = new FormData(form);
+    var name = (fd.get('name') || '').toString().trim();
+    var email = (fd.get('email') || '').toString().trim();
+    var country = (fd.get('country') || '').toString().trim();
+    var city = (fd.get('city') || '').toString().trim();
+    var address = (fd.get('address') || '').toString().trim();
+    var note = (fd.get('note') || '').toString().trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !emailOk || !country || !city || !address) {
+      err.classList.add('show');
+      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    err.classList.remove('show');
+    var code = 'LIP-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+    orderCodeEl.textContent = code;
+    var payBtn = document.getElementById('payBtn');
+    var payNote = document.getElementById('payNote');
+    var successMsg = document.getElementById('successMsg');
+    document.getElementById('payBtnPrice').textContent = fmt(state.price);
+    if (PAYPAL_PAYMENT_LINK) {
+      payBtn.setAttribute('href', PAYPAL_PAYMENT_LINK);
+      payBtn.setAttribute('target', '_blank');
+      payBtn.setAttribute('rel', 'noopener');
+      payNote.style.display = 'none';
+      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. Tap the PayPal button below to pay securely and complete your order.';
+    } else {
+      payBtn.setAttribute('href', '#');
+      payNote.style.display = 'block';
+      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. Keep it with your details below.';
+    }
+    var opt = countrySel.options[countrySel.selectedIndex];
+    var days = opt ? (opt.getAttribute('data-days') || '') : '';
+    lastOrderText =
+      'PEEL-OFF LIP STAIN — ORDER\n' +
+      'Order code: ' + code + '\n' +
+      'Item: ' + state.label + '\n' +
+      'Shade: ' + state.shade + '\n' +
+      'Total: ' + fmt(state.price) + ' (free shipping)\n' +
+      'Delivery estimate: ' + days + '\n' +
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Country: ' + country + '\n' +
+      'City: ' + city + '\n' +
+      'Address: ' + address + '\n' +
+      (note ? 'Note: ' + note + '\n' : '') +
+      (PAYPAL_PAYMENT_LINK
+        ? 'Payment: PayPal — ' + PAYPAL_PAYMENT_LINK
+        : 'Payment: PayPal link to be sent to the email above.');
+    successBox.classList.add('show');
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('payBtn').addEventListener('click', function(e){
+    if (!PAYPAL_PAYMENT_LINK) {
+      e.preventDefault();
+      document.getElementById('payNote').style.display = 'block';
+    }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var msg = document.getElementById('copyMsg');
+    function done(){ msg.textContent = 'Copied — keep it safe with your order code.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastOrderText).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = lastOrderText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { msg.textContent = 'Copy failed — use the download button instead.'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var blob = new Blob([lastOrderText], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'peel-off-lip-stain-order.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  });
+})();
+</script>
+
+
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script></body></html>

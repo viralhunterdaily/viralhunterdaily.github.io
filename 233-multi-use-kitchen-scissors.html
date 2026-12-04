@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Multi-Use Kitchen Scissors — one pair for the whole kitchen. Cuts bone, vegetables and fish, opens jars. Strong SK5 steel blades. $12.99 with free shipping to the US, UAE and Saudi Arabia.">
+<link rel="icon" href="data:,">
+<title>Multi-Use Kitchen Scissors — $12.99</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --surface:#ffffff;
+    --surface-2:#f3ede3;
+    --ink:#1c1917;
+    --ink-soft:#57534e;
+    --line:#e7ddd0;
+    --accent:#c2410c;
+    --accent-dark:#9a3412;
+    --accent-soft:#fff1e8;
+    --green:#166534;
+    --green-soft:#eaf6ee;
+    --gold:#b45309;
+    --shadow:0 10px 30px rgba(28,25,23,.10);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161311;
+      --surface:#211d1a;
+      --surface-2:#2a2521;
+      --ink:#f5f0e8;
+      --ink-soft:#c9c0b4;
+      --line:#3d362f;
+      --accent:#fb7c3c;
+      --accent-dark:#fb7c3c;
+      --accent-soft:#332016;
+      --green:#4ade80;
+      --green-soft:#16281c;
+      --gold:#fbbf24;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.25rem}
+
+  /* Shipping strip */
+  .strip{
+    background:var(--ink);color:var(--bg);
+    text-align:center;padding:.6rem 1rem;
+    font-size:.82rem;letter-spacing:.04em;font-weight:600;
+  }
+  .strip strong{color:var(--gold)}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 1.1rem 3.5rem}
+
+  /* Hero */
+  .hero{padding:1.6rem 0 0;text-align:center}
+  .seller{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 .55rem}
+  h1{
+    font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 auto;max-width:16ch;font-weight:700;letter-spacing:-.01em;
+  }
+  .tagline{margin:.8rem auto 0;max-width:52ch;color:var(--ink-soft);font-size:1.05rem;line-height:1.55;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .price-row{
+    display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;margin:1.15rem 0 0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .price{font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1}
+  .price-note{font-size:.92rem;color:var(--ink-soft);line-height:1.35;text-align:left}
+  .price-note strong{color:var(--ink);display:block;font-size:1rem}
+  .pill{
+    display:inline-flex;align-items:center;gap:.35rem;background:var(--green-soft);color:var(--green);
+    border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem;font-size:.82rem;font-weight:700;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+
+  /* Video */
+  .video-block{margin:1.6rem auto 0;max-width:400px}
+  .video-frame{
+    position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:var(--shadow);
+    aspect-ratio:9/16;border:1px solid var(--line);
+  }
+  .video-frame video{width:100%;height:100%;object-fit:cover;display:block}
+  .play-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
+    background:rgba(20,14,8,.28);border:none;cursor:pointer;color:#fff;width:100%;padding:1rem;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .play-overlay .play-circle{
+    width:4.4rem;height:4.4rem;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;padding-left:.3rem;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .play-overlay .play-label{font-weight:800;font-size:1rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .play-overlay[hidden]{display:none}
+  .video-fallback{margin:.55rem 0 0;font-size:.85rem;text-align:center}
+  .video-fallback a{color:var(--accent);font-weight:700}
+
+  /* Photo gallery (stills from the demo video) */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.2rem}
+  @media(min-width:720px){.gallery{grid-template-columns:repeat(4,1fr)}}
+  .gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+  .gallery figcaption{
+    padding:.6rem .75rem;font-size:.85rem;font-weight:600;line-height:1.4;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .video-caption{
+    display:flex;justify-content:space-between;gap:1rem;margin-top:.6rem;
+    font-size:.85rem;color:var(--ink-soft);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .video-caption strong{color:var(--ink)}
+
+  .hero-cta{margin:1.4rem auto 0;max-width:520px;display:grid;gap:.6rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;cursor:pointer;
+    border-radius:12px;padding:.95rem 1.4rem;font-weight:800;font-size:1.05rem;border:1px solid transparent;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:3.25rem;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn-paypal{background:#ffc439;color:#111827}
+  .btn-paypal:hover{background:#f5b921}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-outline:hover{background:var(--surface-2)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .secure-note{text-align:center;font-size:.85rem;color:var(--ink-soft);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0}
+
+  /* Trust row */
+  .trust{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.8rem auto 0;max-width:760px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .trust div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem .7rem;text-align:center}
+  .trust strong{display:block;font-size:.92rem;margin-bottom:.2rem}
+  .trust span{font-size:.8rem;color:var(--ink-soft);line-height:1.4;display:block}
+
+  /* Sections */
+  section{margin-top:3rem}
+  .kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 .45rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 .6rem;line-height:1.15}
+  .lead{color:var(--ink-soft);line-height:1.65;max-width:65ch;margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:1rem}
+
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.2rem}
+  @media(min-width:720px){.features{grid-template-columns:repeat(4,1fr)}}
+  .feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1rem}
+  .feature .icon{font-size:1.5rem;line-height:1;display:block;margin-bottom:.55rem}
+  .feature h3{margin:0 0 .35rem;font-size:1.02rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .feature p{margin:0;font-size:.88rem;line-height:1.5;color:var(--ink-soft);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+  .two-col{display:grid;gap:1rem;margin-top:1.2rem}
+  @media(min-width:820px){.two-col{grid-template-columns:1.15fr .85fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.25rem}
+  .card h3{margin:0 0 .8rem;font-size:1.15rem}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .steps li{display:flex;gap:.85rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none;padding-bottom:0}
+  .steps li:first-child{padding-top:0}
+  .step-num{
+    flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;margin-top:.1rem;
+  }
+  .steps strong{display:block;font-size:.98rem;margin-bottom:.15rem}
+  .steps p{margin:0;font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+  .box-list{list-style:none;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .box-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.5}
+  .box-list li:last-child{border-bottom:none}
+  .check{color:var(--green);font-weight:800;flex:0 0 auto}
+  .specs{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .specs dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:0;font-size:.92rem}
+  .specs dt{color:var(--ink-soft)}
+  .specs dd{margin:0;font-weight:600;text-align:right}
+
+  /* Shipping */
+  .ship-grid{display:grid;gap:.8rem;margin-top:1.2rem}
+  @media(min-width:720px){.ship-grid{grid-template-columns:repeat(3,1fr)}}
+  .ship{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.1rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .ship .flag{font-size:1.4rem;display:block;margin-bottom:.4rem}
+  .ship h3{margin:0 0 .3rem;font-size:1rem}
+  .ship .free{color:var(--green);font-weight:800;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+  .ship p{margin:.45rem 0 0;font-size:.92rem;color:var(--ink-soft);line-height:1.55}
+  .ship p strong{color:var(--ink)}
+
+  /* Order */
+  .order-grid{display:grid;gap:1rem;margin-top:1.2rem;align-items:start}
+  @media(min-width:860px){.order-grid{grid-template-columns:1.2fr .8fr}}
+  form{display:grid;gap:.9rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  label{font-size:.88rem;font-weight:700;display:block;margin-bottom:.35rem}
+  label span{color:var(--accent)}
+  input[type="text"],input[type="email"],textarea,select{
+    width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);
+    padding:.7rem .8rem;font-size:1rem;font-family:inherit;
+  }
+  textarea{resize:vertical;min-height:5.2rem}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .field-row{display:grid;gap:.9rem}
+  @media(min-width:560px){.field-row{grid-template-columns:1fr 1fr}}
+  .qty-note{font-size:.82rem;color:var(--ink-soft);margin-top:.35rem;line-height:1.45}
+  .summary{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .summary-row{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .summary-row:last-of-type{border-bottom:none}
+  .summary-row span{color:var(--ink-soft)}
+  .summary-row strong{text-align:right}
+  .summary-row.total{font-size:1.1rem;padding-top:.85rem}
+  .summary-row.total span{color:var(--ink);font-weight:700}
+  .summary-row.total strong{color:var(--accent);font-size:1.35rem}
+  .summary .btn{width:100%;margin-top:1rem}
+  .order-result{
+    display:none;margin-top:1rem;border:1px solid var(--green);background:var(--green-soft);border-radius:12px;padding:1rem;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .order-result.show{display:block}
+  .order-result h3{margin:0 0 .4rem;font-size:1rem;color:var(--green)}
+  .order-result p{margin:0 0 .5rem;font-size:.92rem;line-height:1.55}
+  .order-code{
+    font-size:1.3rem;font-weight:800;letter-spacing:.06em;background:var(--surface);border:1px dashed var(--green);
+    border-radius:10px;padding:.6rem .8rem;text-align:center;margin:.6rem 0;
+  }
+  .form-error{display:none;color:var(--accent);font-size:.88rem;font-weight:600;margin:0}
+  .form-error.show{display:block}
+
+  footer{
+    margin-top:3.5rem;border-top:1px solid var(--line);padding-top:1.4rem;text-align:center;
+    color:var(--ink-soft);font-size:.85rem;line-height:1.6;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  footer strong{color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="strip sans">FREE SHIPPING &nbsp;·&nbsp; <strong>United States</strong> &nbsp;·&nbsp; <strong>UAE</strong> &nbsp;·&nbsp; <strong>Saudi Arabia</strong></div>
+
+<div class="wrap">
+
+  <!-- ===== HERO: title, price, then video directly underneath ===== -->
+  <header class="hero">
+    <p class="seller sans">Viral Hunter Daily</p>
+    <h1>Multi-Use Kitchen Scissors</h1>
+    <p class="tagline">One pair for the whole kitchen — cuts bone, vegetables and fish, and opens jars. Strong SK5 steel blades that stay sharp job after job.</p>
+
+    <div class="price-row">
+      <span class="price">$12.99</span>
+      <span class="price-note"><strong>1 pair</strong>Free shipping included</span>
+      <span class="pill">✓ In the demo below</span>
+    </div>
+
+    <div class="video-block">
+      <div class="video-frame">
+        <video id="demoVideo" poster="scissors-poster.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="Demo video: the scissors cutting a roasted chicken, cracking a walnut and cutting broccoli">
+          <source src="scissors-demo.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="play-overlay" id="playOverlay" aria-label="Play the demo video" hidden="">
+          <span class="play-circle" aria-hidden="true">▶</span>
+          <span class="play-label">Tap to play the demo</span>
+        </button>
+      </div>
+      <div class="video-caption">
+        <span><strong>Watch it work</strong> — chicken, walnut &amp; broccoli</span>
+        <span>0:17</span>
+      </div>
+      <p class="video-fallback sans">Video not playing? <a href="scissors-demo.mp4">Open the demo video directly</a></p>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/RW52PBNLERCNJ" target="_blank" rel="noopener">Buy now with PayPal — $12.99</a>
+      <a class="btn btn-outline" href="#order">Fill in your delivery details first</a>
+      <p class="secure-note">Secure checkout via PayPal · PayPal Buyer Protection · 30-day returns</p>
+    </div>
+
+    <div class="trust">
+      <div><strong>Free shipping</strong><span>US, UAE &amp; Saudi Arabia — no extra charge</span></div>
+      <div><strong>PayPal protected</strong><span>Pay securely with PayPal Buyer Protection</span></div>
+      <div><strong>30-day returns</strong><span>Changed your mind? Return it within 30 days</span></div>
+    </div>
+  </header>
+
+  <!-- ===== PHOTOS: stills from the demo video, next to the video ===== -->
+  <section aria-labelledby="photos-h">
+    <p class="kicker">Photos</p>
+    <h2 id="photos-h">The same pair, up close</h2>
+    <p class="lead">Real stills taken from the demo video above — the scissors portioning a roasted chicken, cracking a walnut with the handle grip, and trimming broccoli.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="scissors-still-1.jpg" alt="The scissors cutting through a roasted chicken held over a plate" loading="lazy">
+        <figcaption>Cutting a roasted chicken</figcaption>
+      </figure>
+      <figure>
+        <img src="scissors-still-2.jpg" alt="The scissors portioning roasted chicken pieces onto a plate" loading="lazy">
+        <figcaption>Portioning, piece by piece</figcaption>
+      </figure>
+      <figure>
+        <img src="scissors-still-3.jpg" alt="The handle grip of the scissors cracking a walnut open on a chopping board" loading="lazy">
+        <figcaption>Cracking a walnut with the grip</figcaption>
+      </figure>
+      <figure>
+        <img src="scissors-still-4.jpg" alt="The scissors trimming a head of broccoli into florets on a chopping board" loading="lazy">
+        <figcaption>Trimming broccoli florets</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== WHAT IT DOES ===== -->
+  <section aria-labelledby="does-h">
+    <p class="kicker">What it does</p>
+    <h2 id="does-h">One pair replaces a drawer of tools</h2>
+    <p class="lead">These are heavy-duty kitchen scissors built for the jobs a normal pair can't handle. The SK5 steel blades power through poultry bone and fish, slice cleanly through vegetables, and the built-in grip opens stubborn jar lids — so prep, cooking and serving all happen with the same pair in your hand.</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="icon" aria-hidden="true">🍗</span>
+        <h3>Cuts bone</h3>
+        <p>Portion a whole chicken or trim ribs — the blades are strong enough for poultry bone, no separate cleaver needed.</p>
+      </div>
+      <div class="feature">
+        <span class="icon" aria-hidden="true">🥦</span>
+        <h3>Vegetables &amp; herbs</h3>
+        <p>Fast, clean cuts for broccoli, greens, herbs and packaging — quicker than reaching for a knife and board.</p>
+      </div>
+      <div class="feature">
+        <span class="icon" aria-hidden="true">🐟</span>
+        <h3>Fish prep</h3>
+        <p>Trim fins, cut through fish and portion fillets with control, right at the sink or counter.</p>
+      </div>
+      <div class="feature">
+        <span class="icon" aria-hidden="true">🫙</span>
+        <h3>Opens jars</h3>
+        <p>The toothed grip in the handle bites onto tight lids and twists them open — no towel, no struggle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO USE + IN THE BOX ===== -->
+  <section aria-labelledby="use-h">
+    <p class="kicker">How to use it</p>
+    <h2 id="use-h">Simple, straight from the box</h2>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Three steps</h3>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div><strong>Pick the job</strong><p>Cutting, trimming or portioning — grip the handles like regular scissors and cut with steady pressure. The SK5 blades do the hard work on bone and fish.</p></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><strong>For a jar lid</strong><p>Fit the toothed grip inside the handles around the lid, squeeze to bite, and twist. The lid loosens without slipping.</p></div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><strong>Rinse, dry, store</strong><p>Wash after use, dry the blades well, and keep them in a drawer or utensil holder ready for the next meal.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>What's in the box</h3>
+        <ul class="box-list">
+          <li><span class="check">✓</span><span><strong>1 × Multi-Use Kitchen Scissors</strong> — one pair, SK5 steel blades with built-in jar opener grip.</span></li>
+        </ul>
+        <div class="specs">
+          <dl>
+            <dt>Quantity</dt><dd>1 pair</dd>
+            <dt>Blade material</dt><dd>SK5 steel</dd>
+            <dt>Use</dt><dd>Bone · vegetables · fish · jars</dd>
+            <dt>Price</dt><dd>$12.99 USD</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHIPPING ===== -->
+  <section aria-labelledby="ship-h">
+    <p class="kicker">Shipping</p>
+    <h2 id="ship-h">Free shipping, three countries</h2>
+    <p class="lead">Shipping is free on every order — the $12.99 price is the total you pay. Delivery times below are estimates from dispatch.</p>
+
+    <div class="ship-grid">
+      <div class="ship">
+        <span class="flag" aria-hidden="true">🇺🇸</span>
+        <h3>United States</h3>
+        <span class="free">Free shipping</span>
+        <p>Delivery in <strong>7–12 days</strong>.</p>
+      </div>
+      <div class="ship">
+        <span class="flag" aria-hidden="true">🇦🇪</span>
+        <h3>United Arab Emirates</h3>
+        <span class="free">Free shipping</span>
+        <p>Delivery <strong>8–13 December</strong>.</p>
+      </div>
+      <div class="ship">
+        <span class="flag" aria-hidden="true">🇸🇦</span>
+        <h3>Saudi Arabia</h3>
+        <span class="free">Free shipping</span>
+        <p>Delivery <strong>14–22 December</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ORDER ===== -->
+  <section id="order" aria-labelledby="order-h">
+    <p class="kicker">Order</p>
+    <h2 id="order-h">Your delivery details</h2>
+    <p class="lead">Fill in your details to get your order code, then complete payment securely with PayPal. Keep your order code — quote it with your payment so your order can be matched and shipped.</p>
+
+    <div class="order-grid">
+      <div class="card">
+        <form id="orderForm" novalidate="">
+          <div class="field-row">
+            <div>
+              <label for="f-name">Full name <span>*</span></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Your full name" required="">
+            </div>
+            <div>
+              <label for="f-email">Email <span>*</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.com" required="">
+            </div>
+          </div>
+          <div>
+            <label for="f-address">Shipping address <span>*</span></label>
+            <textarea id="f-address" name="address" autocomplete="street-address" placeholder="Street, building, city, region / state, postal code" required=""></textarea>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="f-country">Country <span>*</span></label>
+              <select id="f-country" name="country" required="">
+                <option value="">Select country…</option>
+                <option value="US">United States — delivery 7–12 days</option>
+                <option value="AE">United Arab Emirates — delivery 8–13 December</option>
+                <option value="SA">Saudi Arabia — delivery 14–22 December</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-qty">Quantity</label>
+              <input type="text" id="f-qty" value="1 pair" readonly="" aria-readonly="true">
+              <p class="qty-note">Sold as a single pair — one per order.</p>
+            </div>
+          </div>
+          <p class="form-error" id="formError">Please fill in your name, a valid email, your shipping address and your country.</p>
+          <button type="submit" class="btn btn-accent">Generate my order code</button>
+
+          <div class="order-result" id="orderResult" role="status">
+            <h3>✓ Your order code is ready</h3>
+            <div class="order-code" id="orderCode">—</div>
+            <p id="orderSummary">—</p>
+            <p>Now tap <strong>“Pay $12.99 with PayPal”</strong> to complete your order. Your payment is covered by PayPal Buyer Protection, and you have 30 days to return the scissors if you change your mind.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="card summary">
+        <h3 style="margin:0 0 .4rem;font-family:Georgia,serif">Order summary</h3>
+        <div class="summary-row"><span>Multi-Use Kitchen Scissors × 1 pair</span><strong>$12.99</strong></div>
+        <div class="summary-row"><span>Shipping (US / UAE / Saudi Arabia)</span><strong>FREE</strong></div>
+        <div class="summary-row total"><span>Total</span><strong>$12.99</strong></div>
+        <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/RW52PBNLERCNJ" target="_blank" rel="noopener">Pay $12.99 with PayPal</a>
+        <p class="secure-note" style="margin-top:.7rem">Secure checkout via PayPal · PayPal Buyer Protection · 30-day returns</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAYMENT & RETURNS ===== -->
+  <section aria-labelledby="pay-h">
+    <p class="kicker">Payment &amp; returns</p>
+    <h2 id="pay-h">Pay safely, return easily</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Secure PayPal checkout</h3>
+        <p class="lead" style="font-size:.95rem">Payment is handled by PayPal — you never share card details on this page. Every order is covered by <strong>PayPal Buyer Protection</strong>: if your scissors don't arrive or aren't as described, PayPal can help you get your money back.</p>
+      </div>
+      <div class="card">
+        <h3>30-day returns</h3>
+        <p class="lead" style="font-size:.95rem">If the scissors aren't right for your kitchen, you have <strong>30 days</strong> to return them. Keep your order code from the form above — it identifies your order for any return or question.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Multi-Use Kitchen Scissors</strong> — $12.99 for 1 pair, free shipping to the US, UAE &amp; Saudi Arabia.<br>
+    Sold by Viral Hunter Daily · Secure payment via PayPal · 30-day returns
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  /* Demo video: hide the play overlay while playing, show it again when paused.
+     If autoplay is blocked, the overlay stays up so the video is one tap away. */
+  var video = document.getElementById('demoVideo');
+  var overlay = document.getElementById('playOverlay');
+  if (video && overlay) {
+    var syncOverlay = function(){ overlay.hidden = !video.paused && !video.ended; };
+    video.addEventListener('play', syncOverlay);
+    video.addEventListener('pause', syncOverlay);
+    overlay.addEventListener('click', function(){
+      var p = video.play();
+      if (p && p.catch) { p.catch(function(){}); }
+    });
+    var attempt = video.play();
+    if (attempt && attempt.catch) { attempt.catch(function(){ syncOverlay(); }); }
+    syncOverlay();
+  }
+
+  var form = document.getElementById('orderForm');
+  var errorEl = document.getElementById('formError');
+  var resultEl = document.getElementById('orderResult');
+  var codeEl = document.getElementById('orderCode');
+  var summaryEl = document.getElementById('orderSummary');
+
+  var countryNames = {
+    US: 'United States (delivery 7–12 days)',
+    AE: 'United Arab Emirates (delivery 8–13 December)',
+    SA: 'Saudi Arabia (delivery 14–22 December)'
+  };
+
+  function makeCode(){
+    var chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    var rand = '';
+    for (var i = 0; i < 6; i++) {
+      rand += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    var d = new Date();
+    var ymd = '' + d.getFullYear() +
+      ('0' + (d.getMonth() + 1)).slice(-2) +
+      ('0' + d.getDate()).slice(-2);
+    return 'VHD-SCI-' + ymd + '-' + rand;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var address = document.getElementById('f-address').value.trim();
+    var country = document.getElementById('f-country').value;
+
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !emailOk || !address || !country) {
+      errorEl.classList.add('show');
+      resultEl.classList.remove('show');
+      return;
+    }
+    errorEl.classList.remove('show');
+
+    var code = makeCode();
+    codeEl.textContent = code;
+    summaryEl.textContent = '1 × Multi-Use Kitchen Scissors — $12.99 total (free shipping) for ' +
+      name + ', shipping to ' + countryNames[country] + '. A confirmation reference for ' + email + '.';
+    resultEl.classList.add('show');
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+
+
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script></body></html>

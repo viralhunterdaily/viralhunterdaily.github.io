@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ice Face Roller — $12.99 | Viral Hunter Daily</title>
+<meta name="description" content="Ice Face Roller for a fresh morning face. Cool, refresh and de-puff in minutes. $12.99, free shipping to the US &amp; UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f8f9; --surface:#ffffff; --surface2:#e6f2f3;
+    --ink:#10242a; --muted:#4b6570; --line:#d3e4e7;
+    --accent:#0a7d8c; --accent-dark:#065f6b; --accent-soft:#d9f0f2;
+    --price:#0a7d8c; --warn-bg:#fff7e6; --warn-line:#ecd9a8; --warn-ink:#6b5310;
+    --radius:18px; --shadow:0 10px 30px rgba(10,60,70,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b171b; --surface:#122329; --surface2:#162c33;
+      --ink:#e8f3f5; --muted:#a7bfc6; --line:#24414a;
+      --accent:#2ec4d6; --accent-dark:#7adbe8; --accent-soft:#173a42;
+      --price:#5ed6e6; --warn-bg:#2b2410; --warn-line:#5a4a1a; --warn-ink:#f0d48a;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+  /* top strip */
+  .strip{background:var(--ink);color:var(--bg);text-align:center;font-size:.86rem;font-weight:700;letter-spacing:.02em;padding:10px 14px}
+  .strip span{opacity:.92}
+  .seller{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 2px 4px;font-size:.9rem;color:var(--muted);font-weight:700}
+  .seller strong{color:var(--ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+  .seller .ship-pill{background:var(--accent-soft);color:var(--accent-dark);padding:6px 10px;border-radius:999px;font-size:.8rem;white-space:nowrap}
+  /* hero */
+  .hero{text-align:center;padding:14px 0 8px}
+  .hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.4rem,7vw,4rem);line-height:.98;margin:6px 0 10px;letter-spacing:-.02em}
+  .hero .tagline{font-size:clamp(1.02rem,2.6vw,1.22rem);color:var(--muted);max-width:620px;margin:0 auto}
+  .price-row{display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
+  .price{font-size:2.6rem;font-weight:800;color:var(--price);line-height:1}
+  .price-note{color:var(--muted);font-weight:700}
+  .price-note b{color:var(--ink)}
+  .micro-trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+  .micro-trust span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:.83rem;font-weight:700}
+  /* video */
+  .video-shell{position:relative;max-width:400px;margin:0 auto;background:#000;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .video-shell video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+  .video-shell img.poster-fallback{display:none;width:100%;aspect-ratio:9/16;object-fit:cover}
+  .video-shell.failed video{display:none}
+  .video-shell.failed img.poster-fallback{display:block}
+  .play-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.18);border:0;width:100%;cursor:pointer;padding:0}
+  .video-shell.needs-tap .play-overlay{display:flex}
+  .play-overlay .play-disc{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .play-overlay .play-disc::before{content:"";border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #0a7d8c;margin-left:5px}
+  .play-overlay .play-label{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:.95rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .video-caption{text-align:center;color:var(--muted);font-size:.88rem;margin:10px auto 0;max-width:400px}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:14px;padding:14px 22px;min-height:52px;font-size:1rem;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#06222a} .btn-primary:hover{color:#06222a} }
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .secure-note{text-align:center;color:var(--muted);font-size:.86rem;margin:6px 0 0}
+  /* sections */
+  section{margin-top:38px}
+  h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.55rem,4vw,2.1rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:680px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card .icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:1.02rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step-num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .step-num{color:#06222a} }
+  .step h3{margin:0 0 6px;font-size:.98rem}
+  .step p{margin:0;color:var(--muted);font-size:.92rem}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box-list{list-style:none;margin:0;padding:0}
+  .box-list li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .box-list li:last-child{border-bottom:0}
+  .check{color:var(--accent);font-weight:900}
+  table.ship{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table.ship th,table.ship td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  table.ship tr:last-child td{border-bottom:0}
+  table.ship th{background:var(--surface2);font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
+  .free{color:var(--accent);font-weight:800}
+  /* order */
+  .order{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+  .order-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:24px}
+  label{font-weight:700;font-size:.92rem;display:block;margin:0 0 6px}
+  .field{margin-bottom:14px}
+  input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .qty{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .qty b{font-size:1.05rem}
+  .summary{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px;height:fit-content}
+  .summary h3{margin:0 0 12px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .row:last-of-type{border-bottom:0}
+  .row.total{font-size:1.1rem;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+  .code-box{display:none;margin-top:16px;background:var(--accent-soft);border:1px dashed var(--accent);border-radius:14px;padding:16px}
+  .code-box.show{display:block}
+  .code{font-size:1.35rem;font-weight:800;letter-spacing:.08em;color:var(--accent-dark);word-break:break-all}
+  .paypal-btn{display:flex;width:100%;margin-top:14px;background:#ffc439;color:#111;font-size:1.05rem}
+  .paypal-btn:hover{background:#f0b72e}
+  .paypal-btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+  .hint{font-size:.86rem;color:var(--muted);margin-top:8px}
+  .error{color:#b42318;font-size:.88rem;font-weight:700;display:none;margin-top:6px}
+  .error.show{display:block}
+  @media (prefers-color-scheme: dark){ .error{color:#ff9a8a} }
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .sticky{display:none}
+  @media (max-width:820px){
+    .grid,.steps{grid-template-columns:1fr}
+    .two-col,.order-grid{grid-template-columns:1fr}
+    .sticky{display:flex;position:sticky;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;margin:28px -18px -56px}
+    .sticky .p{font-weight:800;font-size:1.2rem;color:var(--price)}
+    .sticky .btn{padding:12px 18px;min-height:48px}
+    table.ship th,table.ship td{padding:11px 12px;font-size:.92rem}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="strip"><span>FREE shipping to the US &amp; UAE &nbsp;·&nbsp; Delivery 7–16 days &nbsp;·&nbsp; 30-day returns</span></div>
+
+<div class="wrap">
+  <div class="seller">
+    <strong>Viral Hunter Daily</strong>
+    <span class="ship-pill">❄️ Morning de-puff essential</span>
+  </div>
+
+  <header class="hero">
+    <h1>Ice Face Roller</h1>
+    <p class="tagline">For a fresh morning face. Keep it in the freezer, roll it over your skin for a few minutes, and start the day cool, refreshed and less puffy.</p>
+    <div class="price-row">
+      <span class="price">$12.99</span>
+      <span class="price-note">for <b>1 roller</b> · USD</span>
+    </div>
+    <div class="micro-trust">
+      <span>✓ Free US &amp; UAE shipping</span>
+      <span>✓ PayPal Buyer Protection</span>
+      <span>✓ 30-day returns</span>
+    </div>
+  </header>
+
+  <!-- Demo video: directly under title & price -->
+  <div class="video-shell" id="videoShell">
+    <video id="demoVideo" src="iceroller-demo.mp4" poster="iceroller-poster.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="Demo video showing the ice face roller in use"></video>
+    <img class="poster-fallback" src="iceroller-poster.jpg" alt="Ice face rollers in blue, pink and purple next to ice cubes">
+    <button class="play-overlay" id="playOverlay" type="button" aria-label="Play the demo video">
+      <span class="play-disc" aria-hidden="true"></span>
+      <span class="play-label">Tap to watch it in action</span>
+    </button>
+  </div>
+  <p class="video-caption">Watch it in action — fill, freeze, then roll over a clean face in the morning.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#order">Order now — $12.99</a>
+    <a class="btn btn-ghost" href="#how">How to use it</a>
+  </div>
+  <p class="secure-note">Secure checkout via PayPal. No account needed to pay by card through PayPal where available.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it does</h2>
+    <p class="lead">A simple cold-therapy step for your morning routine — no creams, no batteries, no fuss. Just cold, gentle rolling exactly where your face feels tired and puffy.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="icon" aria-hidden="true">❄️</div>
+        <h3>Cools &amp; refreshes</h3>
+        <p>The chilled roller glides over your skin and leaves your face feeling instantly cool, awake and refreshed.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🌅</div>
+        <h3>Reduces morning puffiness</h3>
+        <p>Made for that just-woke-up look — roll over cheeks, jaw and under-eyes to help your face look fresher in minutes.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🔁</div>
+        <h3>Reusable, every day</h3>
+        <p>Refill, refreeze and reuse. Keep it in the freezer so it is ready whenever you need a quick cool-down.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How to use it</h2>
+    <p class="lead">Four easy steps, a few minutes a day.</p>
+    <div class="steps">
+      <article class="step"><div class="step-num">1</div><h3>Fill with water</h3><p>Open the roller and fill it with water, then close it securely.</p></article>
+      <article class="step"><div class="step-num">2</div><h3>Freeze it</h3><p>Keep it in the freezer until the water inside is fully frozen and cold.</p></article>
+      <article class="step"><div class="step-num">3</div><h3>Roll for a few minutes</h3><p>On a clean face, roll gently over your cheeks, forehead, jaw and under-eye area for a few minutes.</p></article>
+      <article class="step"><div class="step-num">4</div><h3>Rinse &amp; refreeze</h3><p>Rinse after use, dry it, and put it back in the freezer for next time.</p></article>
+    </div>
+    <p class="hint" style="margin-top:12px">Tip: Use gentle pressure and keep the roller moving. If the cold feels too intense, pause for a few seconds and continue.</p>
+  </section>
+
+  <section aria-labelledby="box">
+    <div class="two-col">
+      <article class="card">
+        <h2 id="box" style="font-size:1.5rem">What's in the box</h2>
+        <ul class="box-list">
+          <li><span class="check">✓</span><span><b>1 × Ice Face Roller</b> — single unit, ready to fill and freeze</span></li>
+        </ul>
+        <p style="color:var(--muted);font-size:.93rem;margin:12px 0 0">Single unit only — this listing is for one roller at $12.99. Colour may vary from the video.</p>
+      </article>
+      <article class="card">
+        <h2 style="font-size:1.5rem">Payment &amp; returns</h2>
+        <ul class="box-list">
+          <li><span class="check">✓</span><span><b>Secure checkout via PayPal</b></span></li>
+          <li><span class="check">✓</span><span><b>PayPal Buyer Protection</b> on eligible purchases</span></li>
+          <li><span class="check">✓</span><span><b>30-day returns</b> — changed your mind? You have 30 days</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="ship">
+    <h2 id="ship">Shipping &amp; delivery</h2>
+    <p class="lead">Delivery takes <b>7–16 days</b>. Check your country below before you order.</p>
+    <table class="ship">
+      <thead><tr><th>Destination</th><th>Shipping cost</th><th>Delivery</th></tr></thead>
+      <tbody>
+        <tr><td><b>United States</b></td><td><span class="free">FREE</span></td><td>7–16 days</td></tr>
+        <tr><td><b>United Arab Emirates</b></td><td><span class="free">FREE</span></td><td>7–16 days</td></tr>
+        <tr><td><b>Saudi Arabia</b></td><td>Available — shipping cost is confirmed when you place your order</td><td>7–16 days</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="order" aria-labelledby="order-h">
+    <h2 id="order-h">Place your order</h2>
+    <p class="lead">Fill in your details to generate your order code, then complete payment securely with PayPal. Please add your order code in the PayPal note if a note field appears, so we can match your payment to your delivery details.</p>
+
+    <div class="order">
+      <form id="orderForm" novalidate="">
+        <div class="order-grid">
+          <div>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required="">
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required="">
+            </div>
+            <div class="field">
+              <label for="address">Shipping address</label>
+              <textarea id="address" name="address" autocomplete="street-address" placeholder="Street, building / apartment, city, state or emirate, postal code, country" required=""></textarea>
+            </div>
+            <div class="field">
+              <label>Quantity</label>
+              <div class="qty"><b>1 × Ice Face Roller</b><span style="color:var(--muted)">Single unit only</span></div>
+              <input type="hidden" id="qty" value="1">
+            </div>
+            <p class="error" id="formError">Please fill in your name, a valid email, and your full shipping address.</p>
+            <button class="btn btn-primary" type="submit" style="width:100%">Generate my order code</button>
+            <p class="hint">Generating a code does not charge you. You only pay on PayPal in the next step.</p>
+
+            <div class="code-box" id="codeBox" aria-live="polite">
+              <div style="font-weight:700;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Your order code</div>
+              <div class="code" id="orderCode">—</div>
+              <p class="hint" style="margin:8px 0 0">Keep this code for your records and add it to the PayPal note if asked. Now complete your payment:</p>
+              <a class="btn paypal-btn" id="paypalBtn" href="https://www.paypal.com/ncp/payment/ZVKVRDVGKDMCY" target="_blank" rel="noopener">Pay $12.99 with PayPal →</a>
+              <p class="hint">You will be taken to PayPal's secure checkout for the Ice Face Roller — $12.99, quantity 1.</p>
+            </div>
+          </div>
+
+          <aside class="summary" aria-label="Order summary">
+            <h3>Order summary</h3>
+            <div class="row"><span>Ice Face Roller × 1</span><b>$12.99</b></div>
+            <div class="row"><span>Shipping — US &amp; UAE</span><b class="free">FREE</b></div>
+            <div class="row"><span>Shipping — Saudi Arabia</span><span style="text-align:right">Confirmed<br>at order</span></div>
+            <div class="row"><span>Delivery</span><b>7–16 days</b></div>
+            <div class="row total"><span>Total (US / UAE)</span><span>$12.99</span></div>
+            <p class="hint">For Saudi Arabia, the total may change once the shipping cost is confirmed when you place your order.</p>
+            <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+            <p class="hint" style="margin:0">🔒 Secure checkout via PayPal<br>🛡️ PayPal Buyer Protection<br>↩️ 30-day returns</p>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span><b style="color:var(--ink)">Viral Hunter Daily</b> — Ice Face Roller, $12.99 (1 roller)</span>
+    <span>Free shipping US &amp; UAE · Delivery 7–16 days · 30-day returns</span>
+  </footer>
+
+  <div class="sticky" aria-hidden="false">
+    <div><div class="p">$12.99</div><div style="font-size:.8rem;color:var(--muted)">1 roller · Free US/UAE shipping</div></div>
+    <a class="btn btn-primary" href="#order">Order now</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('orderForm');
+  var err = document.getElementById('formError');
+  var box = document.getElementById('codeBox');
+  var codeEl = document.getElementById('orderCode');
+  function makeCode(){
+    var chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for(var i=0;i<6;i++){ s += chars.charAt(Math.floor(Math.random()*chars.length)); }
+    var d = new Date();
+    var ymd = d.getFullYear().toString().slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    return 'VHD-ICE-' + ymd + '-' + s;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var address = document.getElementById('address').value.trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name || !emailOk || address.length < 10){
+      err.classList.add('show');
+      box.classList.remove('show');
+      return;
+    }
+    err.classList.remove('show');
+    codeEl.textContent = makeCode();
+    box.classList.add('show');
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  // Demo video: try muted autoplay; if the browser blocks it, show a big
+  // tap-to-play overlay; if the file itself fails, show the poster photo
+  // so the demo area is never blank.
+  var v = document.getElementById('demoVideo');
+  var shell = document.getElementById('videoShell');
+  var overlay = document.getElementById('playOverlay');
+  if(v && shell){
+    var started = false;
+    v.addEventListener('playing', function(){
+      started = true;
+      shell.classList.remove('needs-tap');
+    });
+    v.addEventListener('error', function(){ shell.classList.add('failed'); }, true);
+    var src = v.querySelector('source');
+    if(src){ src.addEventListener('error', function(){ shell.classList.add('failed'); }); }
+    function tryPlay(){
+      v.muted = true;
+      var p = v.play();
+      if(p && p.catch){
+        p.catch(function(){ if(!started){ shell.classList.add('needs-tap'); } });
+      }
+    }
+    tryPlay();
+    // Safety net: if nothing is playing after a few seconds, offer the tap.
+    setTimeout(function(){
+      if(!started && v.readyState < 3 && !shell.classList.contains('failed')){
+        shell.classList.add('needs-tap');
+      }
+    }, 3500);
+    if(overlay){
+      overlay.addEventListener('click', function(){
+        shell.classList.remove('needs-tap');
+        v.muted = false;
+        var p2 = v.play();
+        if(p2 && p2.catch){ p2.catch(function(){ v.muted = true; v.play(); }); }
+      });
+    }
+  }
+})();
+</script>
+
+
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script></body></html>

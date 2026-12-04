@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Scalp Massager Brush — $9.99 | Viral Hunter Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7faf9;
+    --surface:#ffffff;
+    --surface-2:#eef6f3;
+    --ink:#14201c;
+    --muted:#5a6b65;
+    --line:#d9e6e1;
+    --accent:#0e7a67;
+    --accent-dark:#0a5e4f;
+    --accent-soft:#dff2ec;
+    --gold:#c98a1b;
+    --radius:18px;
+    --shadow:0 18px 40px rgba(14,60,50,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1714;
+      --surface:#17211d;
+      --surface-2:#1c2a25;
+      --ink:#eef6f2;
+      --muted:#a7bbb3;
+      --line:#2a3d36;
+      --accent:#2ec4a6;
+      --accent-dark:#25a88d;
+      --accent-soft:#1d332c;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:44px; }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+  /* top bar */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 0 6px;
+  }
+  .seller{font-weight:800;letter-spacing:.02em;font-size:.95rem}
+  .seller span{color:var(--accent)}
+  .ship-pill{
+    font-size:.78rem;font-weight:700;background:var(--accent-soft);color:var(--accent-dark);
+    border:1px solid var(--line);padding:7px 11px;border-radius:999px;white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){ .ship-pill{color:var(--accent)} }
+  /* hero */
+  .hero{ text-align:center; padding:18px 0 8px; }
+  .hero h1{
+    font-family:"DM Serif Display",Georgia,serif;
+    font-weight:400;
+    font-size:clamp(2.3rem,6vw,3.6rem);
+    line-height:1.05; margin:6px 0 8px; letter-spacing:-.01em;
+  }
+  .hero .tagline{ color:var(--muted); font-size:clamp(1rem,2.6vw,1.18rem); max-width:620px; margin:0 auto; }
+  .price-row{ display:flex; align-items:baseline; justify-content:center; gap:12px; margin:16px 0 4px; flex-wrap:wrap; }
+  .price{ font-size:2.4rem; font-weight:800; letter-spacing:-.03em; }
+  .price-note{ color:var(--muted); font-weight:600; }
+  .free-note{ font-size:.9rem; color:var(--accent-dark); font-weight:700; }
+  @media (prefers-color-scheme: dark){ .free-note{color:var(--accent)} }
+  /* video */
+  .video-wrap{ display:flex; justify-content:center; padding:18px 0 6px; }
+  .video-frame{
+    position:relative;
+    width:min(360px,88vw);
+    aspect-ratio:9/16;
+    border-radius:22px;
+    overflow:hidden;
+    background:#000;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .video-frame video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .video-play{
+    position:absolute; inset:0; margin:auto;
+    width:76px; height:76px; min-height:76px; border-radius:50%;
+    border:none; cursor:pointer; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(14,60,50,.82); color:#fff;
+    box-shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+  .video-play.show{ display:flex }
+  .video-play svg{ width:30px; height:30px; margin-left:4px; }
+  .video-caption{ text-align:center; color:var(--muted); font-size:.88rem; margin-top:10px; }
+  .cta-row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:18px 0 6px; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:800; font-size:1rem; text-decoration:none; cursor:pointer;
+    border-radius:999px; padding:13px 24px; min-height:52px; border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{ transform:scale(.98) }
+  .btn-primary{ background:var(--accent); color:#fff; }
+  .btn-primary:hover{ background:var(--accent-dark) }
+  .btn-paypal{ background:#ffc439; color:#111827; border-color:#e6ae1f; }
+  .btn-paypal:hover{ background:#f5b921 }
+  .btn-ghost{ background:var(--surface); color:var(--ink); border-color:var(--line); }
+  /* trust strip */
+  .trust{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:26px 0 8px;
+  }
+  .trust-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:14px 12px; text-align:center;
+  }
+  .trust-item strong{ display:block; font-size:.92rem; }
+  .trust-item span{ font-size:.82rem; color:var(--muted); }
+  .trust-icon{ font-size:1.35rem; display:block; margin-bottom:6px; }
+  /* sections */
+  section.block{ padding:34px 0 6px; }
+  section.block h2{
+    font-family:"DM Serif Display",Georgia,serif; font-weight:400;
+    font-size:clamp(1.7rem,4vw,2.2rem); margin:0 0 8px; line-height:1.15;
+  }
+  section.block p.lead{ color:var(--muted); max-width:680px; margin:0 0 18px; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px;
+  }
+  .card h3{ margin:0 0 6px; font-size:1.05rem; }
+  .card p{ margin:0; color:var(--muted); font-size:.95rem; }
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+  .step{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+  }
+  .step-num{
+    width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px;
+  }
+  .step h3{ margin:0 0 6px; font-size:1rem; }
+  .step p{ margin:0; color:var(--muted); font-size:.93rem; }
+  .box-list{ list-style:none; margin:0; padding:0; }
+  .box-list li{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:10px;
+  }
+  .check{
+    flex:0 0 auto; width:26px;height:26px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent-dark); display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;margin-top:1px;
+  }
+  @media (prefers-color-scheme: dark){ .check{color:var(--accent)} }
+  .box-list strong{ display:block; }
+  .box-list span{ color:var(--muted); font-size:.93rem; }
+  /* order */
+  .order-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:18px; align-items:start; }
+  .order-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px;
+    box-shadow:0 8px 24px rgba(14,60,50,.06);
+  }
+  .order-card h3{ margin:0 0 4px; font-size:1.15rem; }
+  .order-card .sub{ color:var(--muted); font-size:.92rem; margin:0 0 16px; }
+  label{ display:block; font-weight:700; font-size:.88rem; margin:14px 0 6px; }
+  label:first-of-type{ margin-top:0 }
+  input[type="text"],input[type="email"],textarea,select{
+    width:100%; border:1px solid var(--line); border-radius:12px; background:var(--bg);
+    color:var(--ink); padding:12px 13px; font:inherit; font-size:.97rem;
+  }
+  textarea{ min-height:84px; resize:vertical; }
+  input:focus,textarea:focus,select:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
+  .qty-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:14px;
+  }
+  .qty-row strong{ font-size:.95rem }
+  .qty-row span{ color:var(--muted); font-size:.88rem; display:block; }
+  .qty-badge{ font-weight:800; font-size:1.1rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 16px; }
+  .summary{ background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .summary h3{ margin:0 0 12px; font-size:1.05rem; }
+  .row{ display:flex; justify-content:space-between; gap:12px; padding:7px 0; font-size:.95rem; border-bottom:1px dashed var(--line); }
+  .row:last-of-type{ border-bottom:none }
+  .row span{ color:var(--muted) }
+  .row.total{ font-weight:800; font-size:1.1rem; }
+  .row.total span{ color:var(--ink) }
+  .fine{ font-size:.83rem; color:var(--muted); margin-top:12px; }
+  #orderResult{
+    display:none; margin-top:16px; background:var(--accent-soft); border:1px solid var(--accent);
+    border-radius:14px; padding:16px;
+  }
+  #orderResult.show{ display:block }
+  #orderResult .code{ font-size:1.35rem; font-weight:800; letter-spacing:.04em; margin:4px 0; word-break:break-all; }
+  #orderResult p{ margin:6px 0; font-size:.93rem; }
+  .error{ color:#b42318; font-size:.85rem; font-weight:600; margin-top:6px; display:none; }
+  .error.show{ display:block }
+  @media (prefers-color-scheme: dark){ .error{color:#ff9d94} }
+  footer{ padding:36px 0 44px; text-align:center; color:var(--muted); font-size:.88rem; }
+  footer strong{ color:var(--ink) }
+  @media (max-width:760px){
+    .trust{ grid-template-columns:1fr; }
+    .grid-2,.steps,.order-grid{ grid-template-columns:1fr; }
+    .price{ font-size:2.1rem }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto }
+    .btn{ transition:none }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="seller">Viral Hunter <span>Daily</span></div>
+    <div class="ship-pill">FREE shipping — US &amp; UAE</div>
+  </div>
+
+  <header class="hero">
+    <h1>Scalp Massager Brush</h1>
+    <p class="tagline">A soft silicone scalp brush that feels better than a head massage — use it in the shower with shampoo, or anytime on dry hair.</p>
+    <div class="price-row">
+      <span class="price">$9.99</span>
+      <span class="price-note">for 1 brush</span>
+    </div>
+    <div class="free-note">Free shipping to the US &amp; UAE · Delivery in 7–16 days</div>
+
+    <div class="video-wrap">
+      <div>
+        <div class="video-frame">
+          <video id="demoVideo" src="scalp-demo.mp4" poster="scalp-poster.jpg" preload="auto" autoplay="" muted="" loop="" playsinline="" controls="" aria-label="Demo video showing the scalp massager brush in use"></video>
+          <button class="video-play" id="videoPlayBtn" type="button" aria-label="Play the demo video">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+          </button>
+        </div>
+        <div class="video-caption">Watch it in use — in the shower and on dry hair</div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#order">Order Now — $9.99</a>
+      <a class="btn btn-ghost" href="#details">See how it works</a>
+    </div>
+  </header>
+
+  <div class="trust" aria-label="Good to know">
+    <div class="trust-item">
+      <span class="trust-icon" aria-hidden="true">🚚</span>
+      <strong>Free Shipping</strong>
+      <span>US &amp; UAE · 7–16 days delivery</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon" aria-hidden="true">🛡️</span>
+      <strong>PayPal Buyer Protection</strong>
+      <span>Secure checkout via PayPal</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon" aria-hidden="true">↩️</span>
+      <strong>30-Day Returns</strong>
+      <span>Changed your mind? No problem</span>
+    </div>
+  </div>
+
+  <section class="block" id="details">
+    <h2>What it does</h2>
+    <p class="lead">Soft, flexible silicone bristles massage your scalp while you wash — helping you work shampoo in properly, lift away buildup, and turn an everyday shower into a proper head massage.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>A real scalp massage</h3>
+        <p>Gentle silicone tips glide over the scalp without scratching or pulling — relaxing pressure that feels better than fingertips alone.</p>
+      </div>
+      <div class="card">
+        <h3>A deeper clean</h3>
+        <p>Helps shampoo reach the scalp, not just the hair, so you can work up a richer lather and rinse away oil, flakes, and product buildup.</p>
+      </div>
+      <div class="card">
+        <h3>Wet or dry</h3>
+        <p>Use it in the shower with shampoo or conditioner, or on dry hair anytime for a quick, calming scalp massage at your desk or on the sofa.</p>
+      </div>
+      <div class="card">
+        <h3>Kind to all hair types</h3>
+        <p>Soft silicone won't tangle, snag, or break hair. Suitable for short, long, curly, straight, thick, or fine hair — and gentle on sensitive scalps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How to use it</h2>
+    <p class="lead">Three simple steps — in the shower or on dry hair.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Apply shampoo</h3>
+        <p>Wet your hair and apply shampoo as usual. On dry hair, just pick up the brush — no product needed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Massage in circles</h3>
+        <p>Hold the brush in your palm and move it in small, gentle circles across your whole scalp with light pressure.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Rinse &amp; relax</h3>
+        <p>Rinse your hair and the brush under water, and let the brush air-dry. That's it — use it every wash.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What's in the box</h2>
+    <ul class="box-list">
+      <li>
+        <span class="check" aria-hidden="true">✓</span>
+        <div>
+          <strong>1 × Silicone Scalp Massager Brush</strong>
+          <span>Soft silicone bristles with an easy-grip handle that fits comfortably in your palm.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Shipping, payment &amp; returns</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Shipping</h3>
+        <p><strong style="color:var(--ink)">FREE shipping to the US and UAE</strong> — delivery in 7–16 days.<br><br>
+        <strong style="color:var(--ink)">Saudi Arabia:</strong> delivery is available — the shipping cost is confirmed when you place your order.</p>
+      </div>
+      <div class="card">
+        <h3>Payment &amp; returns</h3>
+        <p>Secure checkout via <strong style="color:var(--ink)">PayPal</strong>, covered by <strong style="color:var(--ink)">PayPal Buyer Protection</strong>.<br><br>
+        <strong style="color:var(--ink)">30-day returns</strong> if the brush isn't right for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="order">
+    <h2>Place your order</h2>
+    <p class="lead">Fill in your details to get your order code, then complete your payment securely with PayPal. Keep your order code — quote it if you contact us about your order.</p>
+
+    <div class="order-grid">
+      <form class="order-card" id="orderForm" novalidate="">
+        <h3>Your details</h3>
+        <p class="sub">Quantity is 1 brush — single unit only.</p>
+
+        <label for="fName">Full name</label>
+        <input type="text" id="fName" name="name" autocomplete="name" placeholder="Your full name" required="">
+
+        <label for="fEmail">Email address</label>
+        <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com" required="">
+
+        <label for="fAddress">Shipping address</label>
+        <textarea id="fAddress" name="address" autocomplete="street-address" placeholder="Street, building, city, state / emirate, ZIP / postal code, country" required=""></textarea>
+
+        <div class="qty-row">
+          <div>
+            <strong>Quantity</strong>
+            <span>Single unit — 1 brush per order</span>
+          </div>
+          <div class="qty-badge" aria-label="Quantity 1">1</div>
+        </div>
+
+        <p class="error" id="formError">Please fill in your name, a valid email, and your full shipping address.</p>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px">Generate My Order Code</button>
+
+        <div id="orderResult" role="status">
+          <div style="font-weight:700;font-size:.85rem;letter-spacing:.06em">YOUR ORDER CODE</div>
+          <div class="code" id="orderCode"></div>
+          <p id="orderSummary"></p>
+          <p>Now tap the PayPal button to pay <strong>$9.99</strong> and complete your order. If PayPal asks for a note, add your order code.</p>
+          <a class="btn btn-paypal" style="width:100%;margin-top:8px" href="https://www.paypal.com/ncp/payment/SE7HESDTF3F9Y" target="_blank" rel="noopener">Pay $9.99 with PayPal</a>
+        </div>
+      </form>
+
+      <aside>
+        <div class="summary">
+          <h3>Order summary</h3>
+          <div class="row"><span>Scalp Massager Brush × 1</span><strong>$9.99</strong></div>
+          <div class="row"><span>Shipping (US &amp; UAE)</span><strong>FREE</strong></div>
+          <div class="row"><span>Shipping (Saudi Arabia)</span><strong>Confirmed at order</strong></div>
+          <div class="row"><span>Delivery time</span><strong>7–16 days</strong></div>
+          <div class="row total"><span>Total (US &amp; UAE)</span><strong>$9.99</strong></div>
+          <p class="fine">Payment is taken securely on PayPal's site and covered by PayPal Buyer Protection. 30-day returns.</p>
+        </div>
+        <a class="btn btn-paypal" style="width:100%;margin-top:14px" href="https://www.paypal.com/ncp/payment/SE7HESDTF3F9Y" target="_blank" rel="noopener">Buy Now with PayPal — $9.99</a>
+        <p class="fine" style="text-align:center">Prefer to order first? Fill in the form to get your order code, then pay.</p>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Viral Hunter Daily</strong><br>
+    Scalp Massager Brush — $9.99 · Free shipping to the US &amp; UAE · Delivery 7–16 days<br>
+    Secure checkout via PayPal · PayPal Buyer Protection · 30-day returns
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // Demo video: if autoplay is blocked (common in in-app browsers), show a
+  // big tap-to-play button over the poster instead of a silent black box.
+  var vid = document.getElementById('demoVideo');
+  var playBtn = document.getElementById('videoPlayBtn');
+  if (vid && playBtn) {
+    var attempt = vid.play();
+    if (attempt && attempt.catch) {
+      attempt.catch(function(){ playBtn.classList.add('show'); });
+    }
+    setTimeout(function(){ if (vid.paused) playBtn.classList.add('show'); }, 1500);
+    vid.addEventListener('playing', function(){ playBtn.classList.remove('show'); });
+    playBtn.addEventListener('click', function(){ vid.play(); });
+  }
+
+  var form = document.getElementById('orderForm');
+  var err = document.getElementById('formError');
+  var result = document.getElementById('orderResult');
+  var codeEl = document.getElementById('orderCode');
+  var summaryEl = document.getElementById('orderSummary');
+
+  function makeCode(){
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for (var i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    var d = new Date();
+    var ymd = d.getFullYear().toString() +
+      String(d.getMonth()+1).padStart(2,'0') +
+      String(d.getDate()).padStart(2,'0');
+    return 'VHD-SMB-' + ymd + '-' + s;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var address = document.getElementById('fAddress').value.trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailOk || address.length < 8) {
+      err.classList.add('show');
+      result.classList.remove('show');
+      return;
+    }
+    err.classList.remove('show');
+    var code = makeCode();
+    codeEl.textContent = code;
+    summaryEl.textContent = 'Order for ' + name + ' — 1 × Scalp Massager Brush — $9.99 total (free shipping to US & UAE; Saudi Arabia shipping confirmed at order). A copy of this code is yours to keep for this order.';
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+
+
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script></body></html>
