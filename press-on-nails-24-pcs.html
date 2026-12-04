@@ -134,6 +134,10 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
   .btn{width:100%}
   .hero-cta .btn{width:auto;flex:1 1 160px}
 }
+
+  /* photo gallery */
+  .photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 4px}
+  .photo-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#f2ede7;border:1px solid rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
@@ -163,6 +167,12 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
       </div>
       <p class="video-caption">Watch how they go on — clean, stick, press. Done.</p>
     </div>
+
+  <div class="photo-gallery" aria-label="Product photos">
+    <img src="nails-photo-1.jpg" alt="Press-on nail set in a clear case — 24 nails with jelly adhesive tabs" loading="lazy">
+    <img src="nails-photo-2.jpg" alt="Hands pressing a pink press-on nail onto a fingernail" loading="lazy">
+    <img src="nails-photo-3.jpg" alt="Press-on nail kit: nail file, buffer, prep pad and a sheet of 24 nails" loading="lazy">
+  </div>
 
     <div class="hero-cta">
       <a class="btn btn-primary" href="#order">Order Now — $12.99</a>

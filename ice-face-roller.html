@@ -128,6 +128,10 @@
     table.ship th,table.ship td{padding:11px 12px;font-size:.92rem}
   }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  /* photo gallery */
+  .photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 4px}
+  .photo-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#f2ede7;border:1px solid rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
@@ -163,6 +167,12 @@
     </button>
   </div>
   <p class="video-caption">Watch it in action — fill, freeze, then roll over a clean face in the morning.</p>
+
+  <div class="photo-gallery" aria-label="Product photos">
+    <img src="iceroller-photo-1.jpg" alt="Silicone ice face rollers in blue, pink and purple on a mirrored tray with flowers" loading="lazy">
+    <img src="iceroller-photo-2.jpg" alt="Ice face rollers with frozen ice caps, ice cubes and a slice of lemon" loading="lazy">
+    <img src="iceroller-photo-3.jpg" alt="Close-up of the blue, pink and purple ice face rollers on a mirrored tray" loading="lazy">
+  </div>
 
   <div class="cta-row">
     <a class="btn btn-primary" href="#order">Order now — $12.99</a>

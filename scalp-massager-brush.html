@@ -212,6 +212,10 @@
     html{ scroll-behavior:auto }
     .btn{ transition:none }
   }
+
+  /* photo gallery */
+  .photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 4px}
+  .photo-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#f2ede7;border:1px solid rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
@@ -242,6 +246,13 @@
         <div class="video-caption">Watch it in use — in the shower and on dry hair</div>
       </div>
     </div>
+
+  <div class="photo-gallery" aria-label="Product photos">
+    <img src="scalp-photo-1.jpg" alt="Pink silicone scalp massager brush with soft flexible bristles" loading="lazy">
+    <img src="scalp-photo-2.jpg" alt="Green silicone scalp massager brush with soft flexible bristles" loading="lazy">
+    <img src="scalp-photo-3.jpg" alt="Blue silicone scalp massager brush with soft flexible bristles" loading="lazy">
+    <img src="scalp-photo-4.jpg" alt="Pink scalp massager brush resting on soft satin fabric" loading="lazy">
+  </div>
 
     <div class="cta-row">
       <a class="btn btn-primary" href="#order">Order Now — $9.99</a>
