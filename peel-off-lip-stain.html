@@ -468,21 +468,19 @@
         <span class="b-price">$12.99</span>
         <ul><li>1 peel-off lip stain tube</li><li>Peel tweezer included</li><li>Free shipping</li></ul>
       </button>
-      <button type="button" class="bundle" data-qty="2" data-price="23.99" data-label="2 × Peel-Off Lip Stains" disabled="" aria-disabled="true">
+      <button type="button" class="bundle" data-qty="2" data-price="23.99" data-label="2 × Peel-Off Lip Stains">
         <span class="tag">Most popular</span>
         <h3>Two Shades</h3>
         <p class="per">Only $12.00 each</p>
         <span class="b-price">$23.99</span><span class="b-was">$25.98</span>
         <ul><li>2 peel-off lip stain tubes</li><li>Save $1.99 vs. two singles</li><li>Mix any two shades</li><li>Free shipping</li></ul>
-        <p class="soon">Coming soon</p>
       </button>
-      <button type="button" class="bundle" data-qty="3" data-price="32.99" data-label="3 × Peel-Off Lip Stains" disabled="" aria-disabled="true">
+      <button type="button" class="bundle" data-qty="3" data-price="32.99" data-label="3 × Peel-Off Lip Stains">
         <span class="tag">Best value</span>
         <h3>Three Shades</h3>
         <p class="per">Only $11.00 each</p>
         <span class="b-price">$32.99</span><span class="b-was">$38.97</span>
         <ul><li>3 peel-off lip stain tubes</li><li>Save $5.98 vs. three singles</li><li>Mix any three shades</li><li>Free shipping</li></ul>
-        <p class="soon">Coming soon</p>
       </button>
     </div>
   </section>
@@ -600,7 +598,7 @@
         <div class="success" id="successBox" role="status">
           <h3>Order placed — thank you!</h3>
           <p id="successMsg">Your order code is <code id="orderCode">LIP-0000</code>. Tap the PayPal button below to pay securely and complete your order.</p>
-          <!-- To connect payment: paste the PayPal payment link into PAYPAL_PAYMENT_LINK in the script at the bottom of this page. -->
+          <!-- Payment links per bundle live in PAYPAL_LINKS in the script at the bottom of this page. -->
           <a id="payBtn" class="btn btn-paypal" href="#" style="width:100%">Pay with PayPal — <span id="payBtnPrice">$12.99</span></a>
           <p id="payNote" style="display:none;margin:0 0 12px;font-size:.92rem">Our PayPal checkout link for this order is being prepared — we'll email it to you at the address in your order so you can pay securely through PayPal. Keep your order code handy.</p>
           <div class="actions">
@@ -628,8 +626,13 @@
 
 <script>
 (function(){
-  /* Payment link: paste the PayPal payment link between the quotes to connect the Pay with PayPal button. */
-  var PAYPAL_PAYMENT_LINK = 'https://www.paypal.com/ncp/payment/PXJ8HDQTHJ6GW';
+  /* Payment links per bundle: 1 = single, 2 = two tubes, 3 = three tubes. */
+  var PAYPAL_LINKS = {
+    1: 'https://www.paypal.com/ncp/payment/PXJ8HDQTHJ6GW',
+    2: 'https://www.paypal.com/ncp/payment/3UU3EYLLV3KHC',
+    3: 'https://www.paypal.com/ncp/payment/BXGU7XXLAR4K8'
+  };
+  function payLink(){ return PAYPAL_LINKS[state.qty] || PAYPAL_LINKS[1]; }
 
   var mainImg = document.getElementById('mainImg');
   var mainVideo = document.getElementById('mainVideo');
@@ -745,8 +748,9 @@
     var payNote = document.getElementById('payNote');
     var successMsg = document.getElementById('successMsg');
     document.getElementById('payBtnPrice').textContent = fmt(state.price);
-    if (PAYPAL_PAYMENT_LINK) {
-      payBtn.setAttribute('href', PAYPAL_PAYMENT_LINK);
+    var link = payLink();
+    if (link) {
+      payBtn.setAttribute('href', link);
       payBtn.setAttribute('target', '_blank');
       payBtn.setAttribute('rel', 'noopener');
       payNote.style.display = 'none';
@@ -771,15 +775,15 @@
       'City: ' + city + '\n' +
       'Address: ' + address + '\n' +
       (note ? 'Note: ' + note + '\n' : '') +
-      (PAYPAL_PAYMENT_LINK
-        ? 'Payment: PayPal — ' + PAYPAL_PAYMENT_LINK
+      (link
+        ? 'Payment: PayPal — ' + link
         : 'Payment: PayPal link to be sent to the email above.');
     successBox.classList.add('show');
     successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   document.getElementById('payBtn').addEventListener('click', function(e){
-    if (!PAYPAL_PAYMENT_LINK) {
+    if (!payLink()) {
       e.preventDefault();
       document.getElementById('payNote').style.display = 'block';
     }
