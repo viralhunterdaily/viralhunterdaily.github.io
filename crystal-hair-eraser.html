@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Crystal Hair Eraser — $12.99 with free shipping to the USA, the UAE and Saudi Arabia. A generic, unbranded beauty tool from Viral Hunter Daily.">
+<link rel="icon" href="data:,">
+<title>Crystal Hair Eraser — $12.99</title>
+<style>
+  :root{
+    --bg:#f7f8f6;
+    --surface:#ffffff;
+    --surface-2:#edf1ec;
+    --ink:#1e2a24;
+    --ink-soft:#55645c;
+    --line:#dde3da;
+    --green:#0e7a5f;
+    --green-deep:#0a5c48;
+    --green-soft:#e6f2ec;
+    --lime:#84c225;
+    --amber:#e9a13b;
+    --terra:#d95d2b;
+    --terra-deep:#bc4a20;
+    --dark-band:#1c2b24;
+    --dark-band-ink:#e9f0e7;
+    --radius:18px;
+    --shadow:0 18px 40px -18px rgba(14,80,62,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131a16;
+      --surface:#1e2821;
+      --surface-2:#18211a;
+      --ink:#eef3ec;
+      --ink-soft:#b3c0b2;
+      --line:#33413a;
+      --green:#4db894;
+      --green-deep:#7cc9ab;
+      --green-soft:#22352b;
+      --terra:#e07f52;
+      --terra-deep:#ec9066;
+      --dark-band:#0c120e;
+      --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.15;margin:0}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea,a.btn{min-height:2.75rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  .announce{background:var(--green-deep);color:#eafaf2;text-align:center;font-size:.86rem;font-weight:700;letter-spacing:.02em;padding:9px 16px}
+  .announce span{opacity:.78;font-weight:600}
+
+  .hero{padding:34px 0 10px}
+  .hero-grid{display:flex;flex-direction:column;gap:28px}
+  @media(min-width:900px){.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"gallery info" "video info";gap:28px 48px;align-items:start}
+    .hero-gallery{grid-area:gallery}
+    .hero-info{grid-area:info}
+    .hero-video{grid-area:video}}
+  .gallery-main{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface-2)}
+  .gallery-main img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .thumbs{display:flex;gap:10px;margin-top:12px}
+  .thumbs button{flex:1;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--surface-2);cursor:pointer;min-height:0}
+  .thumbs button img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .thumbs button.active{border-color:var(--terra)}
+  .thumbs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+  h1{font-size:clamp(2rem,5.2vw,3.1rem);font-weight:700;margin:16px 0 12px}
+  h1 em{font-style:italic;color:var(--terra)}
+  .sub{font-size:1.08rem;color:var(--ink-soft);margin:0 0 20px;max-width:34rem}
+  .rating-line{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--ink-soft);font-weight:600;margin-bottom:18px}
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .price{font-family:"Lora",serif;font-size:2.3rem;font-weight:700}
+  .was{color:var(--ink-soft);text-decoration:line-through;font-size:1.2rem;font-weight:600}
+  .save-badge{background:var(--terra);color:#fff;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px}
+  .ship-note{font-size:.9rem;color:var(--ink-soft);margin:0 0 18px}
+  .ship-note strong{color:var(--green)}
+  .demo-video{margin:0}
+  .demo-video-label{font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .demo-video-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terra);display:inline-block;flex:0 0 auto}
+  .demo-video-frame{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#101613;max-width:340px}
+  .demo-video-frame video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#101613}
+  .play-badge{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;background:rgba(12,18,15,.8);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .25s ease}
+  .demo-video-frame.playing .play-badge{opacity:0}
+  @media(max-width:899px){.demo-video-frame{max-width:320px;margin:0 auto}.demo-video-label{justify-content:center}}
+  .cta{display:flex;flex-direction:column;gap:10px}
+  @media(min-width:560px){.cta{flex-direction:row}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.02rem;border-radius:14px;padding:14px 26px;cursor:pointer;border:0;transition:transform .15s ease, background .15s ease;text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--terra);color:#fff;box-shadow:0 12px 24px -10px rgba(217,93,43,.55);flex:1}
+  .btn-primary:hover{background:var(--terra-deep)}
+  .btn-paypal{background:#0070ba;color:#fff;flex:1}
+  .btn-paypal:hover{background:#005ea6}
+  .btn-paypal.disabled{background:#8fa5b5;color:#eef3f6;cursor:not-allowed;pointer-events:none;box-shadow:none}
+  @media (prefers-color-scheme: dark){.btn-paypal.disabled{background:#3d4a52;color:#aebbc2}}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .trust{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+  .trust svg{margin:0 auto 6px}
+  .trust b{display:block;color:var(--ink);font-size:.86rem}
+
+  .riskfree{padding:40px 0 6px}
+  .risk-card{background:var(--green-soft);border:1.5px solid var(--green);border-radius:22px;padding:28px 26px;display:grid;gap:20px}
+  @media(min-width:820px){.risk-card{grid-template-columns:.85fr 1.15fr;align-items:center;padding:34px 38px}}
+  .risk-card h2{font-size:1.55rem;color:var(--ink)}
+  .risk-card p{color:var(--ink-soft);margin:8px 0 0}
+  .risk-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .risk-list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.95rem}
+  .risk-list svg{flex:0 0 auto;margin-top:2px}
+  .risk-list b{color:var(--ink)}
+
+  .pain{padding:44px 0 6px}
+  .pain-card{background:var(--dark-band);color:var(--dark-band-ink);border-radius:22px;padding:30px 26px;display:grid;gap:22px}
+  @media(min-width:820px){.pain-card{grid-template-columns:.9fr 1.1fr;align-items:center;padding:38px 40px}}
+  .pain-card h2{font-size:1.6rem;color:#fff}
+  .pain-card p{color:#bfcdc0;margin:8px 0 0}
+  .pain-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .pain-list li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:.95rem}
+  .pain-list .x{color:#ff9d7a;font-weight:900}
+  .pain-list .check{color:#a8d97e;font-weight:900}
+
+  section{padding:52px 0 6px}
+  .sec-head{max-width:640px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin-bottom:8px}
+  .sec-head p{color:var(--ink-soft);margin:0}
+  .steps{display:grid;gap:16px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .step img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .step-body{padding:18px 20px 20px}
+  .step-num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){.step-num{color:#10231b}}
+  .step h3{font-size:1.12rem;margin-bottom:6px}
+  .step p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+  .benefits{display:grid;gap:14px}
+  @media(min-width:700px){.benefits{grid-template-columns:1fr 1fr}}
+  .benefit{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .benefit .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--green-soft);display:flex;align-items:center;justify-content:center}
+  .benefit h3{font-size:1.05rem;margin-bottom:4px;font-family:"Nunito Sans",sans-serif;font-weight:800}
+  .benefit p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+  .bundles{display:grid;gap:14px}
+  @media(min-width:820px){.bundles{grid-template-columns:repeat(3,1fr)}}
+  .bundle{position:relative;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 20px;cursor:pointer;font:inherit;color:inherit;width:100%}
+  .bundle:hover{border-color:var(--green)}
+  .bundle.selected{border-color:var(--terra);box-shadow:var(--shadow)}
+  .bundle:disabled{cursor:not-allowed;opacity:.62}
+  .bundle:disabled:hover{border-color:var(--line)}
+  .bundle .tag-soon{background:var(--ink-soft)}
+  .bundle .tag{position:absolute;top:-12px;right:16px;background:var(--terra);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .bundle h3{font-size:1.1rem;margin-bottom:2px}
+  .bundle .per{color:var(--ink-soft);font-size:.88rem;margin:0 0 12px}
+  .bundle .b-price{font-family:"Lora",serif;font-size:1.9rem;font-weight:700}
+  .bundle .b-was{color:var(--ink-soft);text-decoration:line-through;font-weight:600;margin-left:8px}
+  .bundle ul{margin:12px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--ink-soft);display:grid;gap:5px}
+  .bundle ul li::before{content:"✓ ";color:var(--green);font-weight:900}
+
+  .delivery-table{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .delivery-table div{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;font-size:.94rem}
+  .delivery-table div:nth-child(odd){background:var(--surface-2)}
+  .delivery-table dt{font-weight:800}
+  .delivery-table dd{margin:0;color:var(--ink-soft);text-align:right}
+  .specs{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .specs div{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;font-size:.94rem}
+  .specs div:nth-child(odd){background:var(--surface-2)}
+  .specs dt{font-weight:800}
+  .specs dd{margin:0;color:var(--ink-soft);text-align:right}
+
+  .faq{display:grid;gap:10px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+  summary{font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--terra);font-weight:900}
+  details[open ] summary::after{content:"–"}
+  details p{margin:0 0 14px;color:var(--ink-soft);font-size:.95rem}
+
+  .order-grid{display:grid;gap:22px}
+  @media(min-width:900px){.order-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:14px}
+  form h3{font-size:1.25rem}
+  label{font-size:.86rem;font-weight:800;display:grid;gap:6px}
+  input,select,textarea{font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(233,161,59,.55);border-color:var(--amber)}
+  .two{display:grid;gap:14px}
+  @media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+  .summary{background:var(--dark-band);color:var(--dark-band-ink);border-radius:var(--radius);padding:24px}
+  .summary h3{color:#fff;font-size:1.25rem;margin-bottom:16px}
+  .summary .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:.95rem}
+  .summary .row span:first-child{color:#bfcdc0}
+  .summary .total{border-bottom:0;font-size:1.15rem;font-weight:900;color:#fff;padding-top:14px}
+  .summary .total span:first-child{color:#fff}
+  .summary .free{color:#a8d97e;font-weight:800}
+  .pay-note{font-size:.86rem;color:#bfcdc0;margin:14px 0 0}
+  .success{display:none;background:var(--green-soft);border:1.5px solid var(--green);border-radius:var(--radius);padding:22px;margin-top:18px}
+  .success.show{display:block}
+  .success h3{color:var(--green);margin-bottom:8px}
+  .success code{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-weight:800}
+  .success .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-small{padding:10px 18px;font-size:.92rem;min-height:2.75rem}
+  .err{color:#c0392b;font-size:.85rem;font-weight:700;display:none}
+  .err.show{display:block}
+  @media (prefers-color-scheme: dark){.err{color:#ff9d8a}}
+
+  footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 110px;color:var(--ink-soft);font-size:.88rem}
+  @media(min-width:900px){footer{padding-bottom:30px}}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(30,42,36,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sticky-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .sticky .sp{font-family:"Lora",serif;font-weight:700;font-size:1.3rem;white-space:nowrap}
+  .sticky .sw{text-decoration:line-through;color:var(--ink-soft);font-size:.9rem}
+  .sticky .btn{flex:1}
+  @media(min-width:900px){.sticky{display:none}}
+
+  /* ---- image / video slots while footage is pending ---- */
+  .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px dashed rgba(120,113,108,.45);background:var(--surface-2);color:var(--ink-soft);text-align:center;padding:18px;border-radius:14px}
+  .ph b{color:var(--ink-soft);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .ph span{font-size:.78rem;line-height:1.5;font-weight:600;max-width:22ch}
+  .ph.r9x16{aspect-ratio:9/16}
+  .ph.r1x1{aspect-ratio:1/1}
+  .ph.r4x3{aspect-ratio:4/3}
+  .gallery-main .ph{border-radius:22px}
+  @media(max-width:899px){.hero-info{order:-1}}
+</style>
+</head>
+<body>
+
+<div class="announce">FREE shipping to the USA, UAE &amp; Saudi Arabia <span>· PayPal Buyer Protection on every order · 30-day returns</span></div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="demo-video hero-video" aria-label="Product video slot">
+        <p class="demo-video-label">Video slot</p>
+        <div class="demo-video-frame">
+          <div class="ph r9x16"><b>Video slot</b><span>Real-use clip goes here once the footage is confirmed.</span></div>
+        </div>
+      </div>
+
+      <div class="hero-gallery">
+        <div class="gallery-main"><div class="ph r1x1"><b>Photo slot</b><span>Crystal Hair Eraser — main product photo</span></div></div>
+        <div class="thumbs" role="group" aria-label="Product photos">
+          <button type="button" class="active" disabled><div class="ph r4x3"><b>Photo</b></div></button>
+          <button type="button" disabled><div class="ph r4x3"><b>Photo</b></div></button>
+          <button type="button" disabled><div class="ph r4x3"><b>Photo</b></div></button>
+        </div>
+      </div>
+
+      <div class="hero-info">
+        <span class="pill"><i></i> No wax, no blades</span>
+        <h1>Rub it away. <em>No wax, no blades.</em></h1>
+        <p class="sub">A crystal-finish eraser you rub over your arms and legs in small circles. Hair comes away at the surface, the skin is left smooth to the touch, and nothing needs heating, plugging in or sharpening. It is not a permanent hair removal treatment.</p>
+        <div class="rating-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="m8 12.4 2.7 2.7L16.2 9.6"></path></svg><span>No wax, no blades, no batteries · rinse and reuse · small enough to travel with</span></div>
+        <div class="price-row">
+          <span class="price" id="heroPrice">$12.99</span>
+          <span class="save-badge">FREE SHIPPING INCLUDED</span>
+        </div>
+        <p class="ship-note"><strong>Free shipping</strong> to the USA, the UAE and Saudi Arabia · 15–23 days delivery</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#order">Get yours — <span class="cta-price">$12.99</span></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><b>PayPal Buyer Protection</b>Covered on every order</div>
+          <div class="trust"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg><b>30-day returns</b>Changed your mind? Easy</div>
+          <div class="trust"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3V6a1 1 0 0 1 1-1h10v13"></path><path d="M14 9h4l3 4v5h-2"></path><circle cx="7.5" cy="18" r="1.8"></circle><circle cx="16.5" cy="18" r="1.8"></circle></svg><b>Free shipping</b>USA, UAE &amp; Saudi included</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK-FREE -->
+  <div class="riskfree">
+    <div class="risk-card">
+      <div>
+        <h2>Small price — and risk-free to buy</h2>
+        <p>At $12.99 it is a small thing to try, and your purchase is protected twice over, so there is nothing to lose by giving it a go.</p>
+      </div>
+      <ul class="risk-list">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span><b>PayPal Buyer Protection.</b> You pay only through PayPal itself, and every order is covered by PayPal Buyer Protection.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg><span><b>30-day returns.</b> Changed your mind, or it arrives damaged? You have 30 days to return it or get it replaced or refunded.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PAIN / PROMISE -->
+  <div class="pain">
+    <div class="pain-card">
+      <div>
+        <h2>Sound familiar?</h2>
+        <p>Every other method has a cost attached.</p>
+      </div>
+      <ul class="pain-list">
+        <li><span class="x">✕</span><span>Waxing means heating wax, waiting, and one bad pull that leaves you sore.</span></li><li><span class="x">✕</span><span>Razors leave stubble by the next morning and nick the ankle every time.</span></li><li><span class="x">✕</span><span>Creams smell strong and irritate skin that is already sensitive.</span></li><li><span class="check">✓</span><span><strong>With the crystal eraser:</strong> rub in small circles on dry skin, rinse, done — no heat and nothing to plug in.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="sec-head">
+      <h2>How to use it</h2>
+      <p>Dry skin, light pressure, small circles. That is the whole method.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="step-body"><span class="step-num">1</span><h3>Start dry</h3><p>Use it on clean, dry skin. Do not use it on wet skin or over cream.</p></div></article>
+      <article class="step"><div class="step-body"><span class="step-num">2</span><h3>Rub in circles</h3><p>Light pressure, small circles, the same spot for a few passes. Do not press hard.</p></div></article>
+      <article class="step"><div class="step-body"><span class="step-num">3</span><h3>Rinse and moisturise</h3><p>Rinse the skin and the tool, dry both, then moisturise. Clean the eraser after each use.</p></div></article>
+      
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section>
+    <div class="sec-head">
+      <h2>Why it earns a place in the bathroom</h2>
+      <p>It replaces the parts of hair removal people dislike most.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div><h3>Nothing to heat</h3><p>No wax warmer, no hot sugar, nothing that can burn you before you start.</p></div></div>
+      <div class="benefit"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></div><div><h3>No blades</h3><p>Nothing to nick an ankle or go blunt after a few uses.</p></div></div>
+      <div class="benefit"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="m8 12.4 2.7 2.7L16.2 9.6"></path></svg></div><div><h3>Rinse and reuse</h3><p>Wash it under the tap and it is ready for next time. No refills to buy.</p></div></div>
+      <div class="benefit"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3V6a1 1 0 0 1 1-1h10v13"></path><path d="M14 9h4l3 4v5h-2"></path><circle cx="7.5" cy="18" r="1.8"></circle><circle cx="16.5" cy="18" r="1.8"></circle></svg></div><div><h3>Travel size</h3><p>Fits in a wash bag, which is more than a wax pot can say.</p></div></div>
+      
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="bundles">
+    <div class="sec-head">
+      <h2>How many do you need?</h2>
+      <p>Every tier ships free to USA, UAE &amp; Saudi. The price below changes with the tier you pick.</p>
+    </div>
+    <div class="bundles" role="group" aria-label="Bundle options">
+      <button type="button" class="bundle selected" data-qty="1" data-price="12.99" data-label="1 × Crystal Hair Eraser">
+        <h3>Just One</h3>
+        <p class="per">One hair eraser</p>
+        <span class="b-price">$12.99</span>
+        <ul><li>1 × hair eraser</li><li>Free shipping — USA, UAE &amp; Saudi</li></ul>
+      </button>
+      <button type="button" class="bundle" data-qty="2" data-price="21.99" data-label="2 × Crystal Hair Eraser">
+        <h3>Two</h3>
+        <p class="per">Only $10.99 each</p>
+        <span class="b-price">$21.99</span><span class="b-was">$25.98</span>
+        <ul><li>2 × hair erasers</li><li>Save $3.99 vs. two singles</li><li>Free shipping — USA, UAE &amp; Saudi</li></ul>
+      </button>
+      <button type="button" class="bundle" data-qty="3" data-price="29.99" data-label="3 × Crystal Hair Eraser">
+        <h3>Three</h3>
+        <p class="per">Only $10.00 each</p>
+        <span class="b-price">$29.99</span><span class="b-was">$38.97</span>
+        <ul><li>3 × hair erasers</li><li>Save $8.98 vs. three singles</li><li>Free shipping — USA, UAE &amp; Saudi</li></ul>
+      </button>
+    </div>
+  </section>
+
+  <!-- DELIVERY + SPECS -->
+  <section>
+    <div class="sec-head"><h2>Delivery &amp; details</h2></div>
+    <dl class="delivery-table">
+      <div><dt>United States</dt><dd>Free shipping · arrives in 15–23 days</dd></div>
+      <div><dt>United Arab Emirates</dt><dd>Free shipping · arrives in 15–23 days</dd></div>
+      <div><dt>Saudi Arabia</dt><dd>Free shipping · arrives in 15–23 days</dd></div>
+      
+    </dl>
+    <dl class="specs" style="margin-top:16px">
+      <div><dt>Item</dt><dd>Crystal hair eraser (quantity per your bundle)</dd></div>
+      <div><dt>Use</dt><dd>Arms, legs and other flat areas with fine to medium hair</dd></div>
+      <div><dt>Method</dt><dd>Gentle rubbing on dry skin, then rinse</dd></div>
+      <div><dt>Not for</dt><dd>The face, broken skin, sunburn or irritated skin</dd></div>
+      <div><dt>Care</dt><dd>Rinse after each use and let it dry</dd></div>
+      <div><dt>Returns</dt><dd>30 days, no fuss</dd></div>
+      <div><dt>Payment</dt><dd>PayPal — Buyer Protection included</dd></div>
+      
+    </dl>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sec-head"><h2>Questions, answered</h2></div>
+    <div class="faq">
+      <details><summary>Does it hurt?</summary><p>It is a rubbing action on skin, so it feels like gentle exfoliation. Use light pressure, do a small patch first, and stop if the skin feels sore. It is not a painless method and we do not claim it is.</p></details>
+      <details><summary>Is it permanent?</summary><p>No. Hair grows back the way it always would, usually within days to a couple of weeks. No device at this price is permanent.</p></details>
+      <details><summary>Which areas does it suit?</summary><p>Arms and legs, where the skin is flat and the hair is fine to medium. It is not made for the face, underarms, or any area with broken or irritated skin.</p></details>
+      <details><summary>Can I use it on wet skin?</summary><p>No. It works on dry skin, and wet skin makes it drag and irritate.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Delivery is typically 15–23 days, with tracking. See the shipping line above for the countries we ship to.</p></details>
+      
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="sec-head">
+      <h2>Order your hair eraser</h2>
+      <p>Fill in your details and place the order — then pay securely on PayPal right away using the payment button. No payment is taken on this page.</p>
+    </div>
+    <div class="order-grid">
+      <form id="orderForm" novalidate="">
+        <h3>Delivery details</h3>
+        <div class="two">
+          <label>Full name
+            <input type="text" name="name" autocomplete="name" placeholder="e.g. Sarah Ahmed" required="">
+          </label>
+          <label>Email (for your PayPal link)
+            <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required="">
+          </label>
+        </div>
+        <div class="two">
+          <label>Country
+            <select name="country" id="countrySelect" required="">
+              <option value="">Select country…</option>
+              <option value="United States" data-days="15–23 days">United States</option>
+              <option value="United Arab Emirates" data-days="15–23 days">United Arab Emirates</option>
+              <option value="Saudi Arabia" data-days="15–23 days">Saudi Arabia</option>
+              
+            </select>
+          </label>
+          <label>City
+            <input type="text" name="city" autocomplete="address-level2" placeholder="Your city" required="">
+          </label>
+        </div>
+        <label>Full delivery address
+          <textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, apartment, postal code" required=""></textarea>
+        </label>
+        <label>Note (optional)
+          <input type="text" name="note" placeholder="Anything we should know?">
+        </label>
+        <p class="err" id="formErr">Please fill in your name, a valid email, country, city and address so we can deliver your order.</p>
+        <button type="submit" class="btn btn-primary" style="width:100%">Place my order — <span class="cta-price">$12.99</span></button>
+      </form>
+
+      <aside>
+        <div class="summary" aria-live="polite">
+          <h3>Your order</h3>
+          <div class="row"><span>Item</span><strong id="sumLabel">1 × Crystal Hair Eraser</strong></div>
+          <div class="row"><span>Shipping</span><span class="free">FREE — USA, UAE &amp; Saudi</span></div>
+          <div class="row"><span>Delivery</span><span id="sumDelivery">15–23 days</span></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">$12.99</span></div>
+          <p class="pay-note">You pay nothing on this page. Place your order and pay securely on PayPal with the payment button — then your order is prepared and shipped. Covered by PayPal Buyer Protection and our 30-day returns.</p>
+        </div>
+        <div class="success" id="successBox" role="status">
+          <h3>Order placed — thank you!</h3>
+          <p id="successMsg">Your order code is <code id="orderCode">ERASER-0000</code>. Tap the PayPal button below to pay securely and complete your order.</p>
+          <a id="payBtn" class="btn btn-paypal" href="#" target="_blank" rel="noopener" style="width:100%;margin-bottom:12px">Pay with PayPal — <span id="payBtnPrice">$12.99</span></a>
+          <p id="payNote" style="display:none;margin:0 0 12px;font-size:.92rem">Your PayPal payment link for this order will be sent to your email to complete payment.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost btn-small" id="copyBtn">Copy order details</button>
+            <button type="button" class="btn btn-ghost btn-small" id="dlBtn">Download order slip</button>
+          </div>
+          <p id="copyMsg" style="margin:10px 0 0;font-size:.88rem;font-weight:700;color:var(--green)"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Crystal Hair Eraser</strong> — A crystal-finish eraser for arms and legs: rub, rinse, done. Not permanent, and not sold as painless. Questions about an order? Reply to your order email and we'll help.</p>
+  </footer>
+</main>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky">
+  <div class="sticky-in">
+    <div><span class="sp cta-price">$12.99</span></div>
+    <a class="btn btn-primary" href="#order">Get yours</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ============================================================
+     PAYPAL PAYMENT LINKS — one per bundle: 1 = single ($12.99),
+     2 = two ($22.99), 3 = three ($29.99). payLink() returns the
+     link for the selected bundle, so a bundle can never be
+     charged the single-pack price.
+     ============================================================ */
+  var PAYPAL_LINKS = {
+    1: 'https://www.paypal.com/ncp/payment/2TJ9ZHJXPYANU',
+    2: 'https://www.paypal.com/ncp/payment/VAG23KH3RMY2Q',
+    3: 'https://www.paypal.com/ncp/payment/8DA9DS2SUTC8G'
+  };
+  function payLink(){ var l = PAYPAL_LINKS[state.qty] || ''; return /^https:\/\/www\.paypal\.com\/ncp\/payment\/[A-Z0-9]+$/.test(l) ? l : ''; }
+
+  var demoVideo = document.getElementById('demoVideo');
+  var demoFrame = document.getElementById('demoFrame');
+  if (demoVideo && demoFrame) {
+    var syncBadge = function(){ demoFrame.classList.toggle('playing', !demoVideo.paused && !demoVideo.ended); };
+    demoVideo.addEventListener('playing', syncBadge);
+    demoVideo.addEventListener('pause', syncBadge);
+    demoVideo.addEventListener('ended', syncBadge);
+    var playAttempt = demoVideo.play();
+    if (playAttempt && playAttempt.catch) { playAttempt.catch(function(){}); }
+  }
+
+  var mainImg = document.getElementById('mainImg');
+  var thumbs = document.querySelectorAll('.thumbs button');
+  thumbs.forEach(function(b){
+    b.addEventListener('click', function(){
+      thumbs.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      if (!mainImg) { return; }
+      mainImg.src = b.getAttribute('data-src');
+      mainImg.alt = b.getAttribute('data-alt');
+    });
+  });
+
+  var state = { qty: 1, price: 12.99, label: '1 × Crystal Hair Eraser' };
+  var heroPrice = document.getElementById('heroPrice');
+  var sumLabel = document.getElementById('sumLabel');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumDelivery = document.getElementById('sumDelivery');
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+  function render(){
+    heroPrice.textContent = fmt(state.price);
+    sumLabel.textContent = state.label;
+    sumTotal.textContent = fmt(state.price);
+    document.querySelectorAll('.cta-price').forEach(function(el){ el.textContent = fmt(state.price); });
+  }
+  document.querySelectorAll('.bundle').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.bundle').forEach(function(x){ x.classList.remove('selected'); });
+      b.classList.add('selected');
+      state.qty = parseInt(b.getAttribute('data-qty'), 10);
+      state.price = parseFloat(b.getAttribute('data-price'));
+      state.label = b.getAttribute('data-label');
+      render();
+    });
+  });
+  render();
+
+  var countrySelect = document.getElementById('countrySelect');
+  countrySelect.addEventListener('change', function(){
+    var opt = countrySelect.options[countrySelect.selectedIndex];
+    var days = opt ? opt.getAttribute('data-days') : '';
+    if (days) {
+      sumDelivery.textContent = days + ', tracked — ' + opt.value;
+    } else {
+      sumDelivery.textContent = '15–23 days';
+    }
+  });
+
+  var form = document.getElementById('orderForm');
+  var err = document.getElementById('formErr');
+  var successBox = document.getElementById('successBox');
+  var orderCodeEl = document.getElementById('orderCode');
+  var lastOrderText = '';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fd = new FormData(form);
+    var name = (fd.get('name') || '').toString().trim();
+    var email = (fd.get('email') || '').toString().trim();
+    var country = (fd.get('country') || '').toString().trim();
+    var city = (fd.get('city') || '').toString().trim();
+    var address = (fd.get('address') || '').toString().trim();
+    var note = (fd.get('note') || '').toString().trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !emailOk || !country || !city || !address) {
+      err.classList.add('show');
+      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    err.classList.remove('show');
+    var code = 'ERASER-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+    orderCodeEl.textContent = code;
+    var payBtn = document.getElementById('payBtn');
+    var payNote = document.getElementById('payNote');
+    var successMsg = document.getElementById('successMsg');
+    var payLinkNow = payLink();
+    payBtn.style.display = 'inline-flex';
+    if (payLinkNow) {
+      payBtn.classList.remove('disabled');
+      payBtn.removeAttribute('aria-disabled');
+      payBtn.setAttribute('href', payLinkNow);
+      payBtn.setAttribute('target', '_blank');
+      payBtn.innerHTML = 'Pay with PayPal — <span id="payBtnPrice">' + fmt(state.price) + '</span>';
+      payNote.style.display = 'none';
+      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. Tap the PayPal button below to pay securely and complete your order.';
+    } else {
+      payBtn.classList.remove('disabled');
+      payBtn.removeAttribute('aria-disabled');
+      payBtn.setAttribute('href', '#');
+      payBtn.innerHTML = 'Pay with PayPal — <span id="payBtnPrice">' + fmt(state.price) + '</span>';
+      payNote.textContent = 'Your PayPal payment link for this order will be sent to your email to complete payment.';
+      payNote.style.display = 'block';
+      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. Keep it with your details below — your PayPal payment link follows by email to complete your order.';
+    }
+    lastOrderText =
+      'CRYSTAL HAIR ERASER — ORDER\n' +
+      'Order code: ' + code + '\n' +
+      'Item: ' + state.label + '\n' +
+      'Total: ' + fmt(state.price) + ' (free shipping to USA, UAE and Saudi Arabia)\n' +
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Country: ' + country + '\n' +
+      'City: ' + city + '\n' +
+      'Address: ' + address + '\n' +
+      (note ? 'Note: ' + note + '\n' : '') +
+      (payLinkNow
+        ? 'Payment: PayPal — ' + payLinkNow
+        : 'Payment: PayPal link to be sent to the email above.');
+    successBox.classList.add('show');
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('payBtn').addEventListener('click', function(e){
+    if (!payLink()) {
+      e.preventDefault();
+      document.getElementById('payNote').style.display = 'block';
+    }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var msg = document.getElementById('copyMsg');
+    function done(){ msg.textContent = 'Copied — keep it safe with your order code.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastOrderText).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = lastOrderText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { msg.textContent = 'Copy failed — use the download button instead.'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var blob = new Blob([lastOrderText], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'crystal-hair-eraser-order.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  });
+})();
+</script>
+</body></html>
