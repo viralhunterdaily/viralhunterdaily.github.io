@@ -389,15 +389,13 @@
         <span class="b-price">$12.99</span>
         <ul><li>1 clip-on silicone strainer</li><li>Free shipping — USA, UAE &amp; Saudi</li></ul>
       </button>
-      <button type="button" class="bundle" data-qty="2" data-price="22.99" data-label="2 × Clip-On Pot Strainers" disabled="" aria-disabled="true">
-        <span class="tag tag-soon">Coming soon</span>
+      <button type="button" class="bundle" data-qty="2" data-price="22.99" data-label="2 × Clip-On Pot Strainers">
         <h3>Kitchen Pair</h3>
         <p class="per">Only $11.50 each</p>
         <span class="b-price">$22.99</span><span class="b-was">$25.98</span>
         <ul><li>2 clip-on silicone strainers</li><li>Save $2.99 vs. two singles</li><li>One in use, one in the drawer</li><li>Free shipping — USA, UAE &amp; Saudi</li></ul>
       </button>
-      <button type="button" class="bundle" data-qty="3" data-price="29.99" data-label="3 × Clip-On Pot Strainers" disabled="" aria-disabled="true">
-        <span class="tag tag-soon">Coming soon</span>
+      <button type="button" class="bundle" data-qty="3" data-price="29.99" data-label="3 × Clip-On Pot Strainers">
         <h3>One to Gift</h3>
         <p class="per">Only $10.00 each</p>
         <span class="b-price">$29.99</span><span class="b-was">$38.97</span>
@@ -514,7 +512,7 @@
         <div class="success" id="successBox" role="status">
           <h3>Order placed — thank you!</h3>
           <p id="successMsg">Your order code is <code id="orderCode">STRAIN-0000</code>. Tap the PayPal button below to pay securely and complete your order.</p>
-          <!-- PayPal payment link: paste the product's PayPal link into PAYPAL_PAYMENT_LINK in the script below and this button uses it automatically. -->
+          <!-- PayPal: each bundle pays via its own PAYPAL_LINKS entry in the script below. -->
           <a id="payBtn" class="btn btn-paypal" href="#" target="_blank" rel="noopener" style="width:100%;margin-bottom:12px">Pay with PayPal — <span id="payBtnPrice">$12.99</span></a>
           <p id="payNote" style="display:none;margin:0 0 12px;font-size:.92rem">Your PayPal payment link for this order will be sent to your email to complete payment.</p>
           <div class="actions">
@@ -543,14 +541,17 @@
 <script>
 (function(){
   /* ============================================================
-     PAYPAL: this is the payment link for the SINGLE pack only
-     ($12.99). The "Pay with PayPal" button in the order
-     confirmation uses it automatically for single-pack orders.
-     The 2-pack and 3-pack bundles have no payment link yet, so
-     for bundle orders the button is disabled and shown as
-     "coming soon" — a bundle can never be paid at this price.
+     PAYPAL PAYMENT LINKS — one per bundle: 1 = single ($12.99),
+     2 = two ($22.99), 3 = three ($29.99). payLink() returns the
+     link for the selected bundle, so a bundle can never be
+     charged the single-pack price.
      ============================================================ */
-  var PAYPAL_PAYMENT_LINK = 'https://www.paypal.com/ncp/payment/FFR2MJ2JAWJT2';
+  var PAYPAL_LINKS = {
+    1: 'https://www.paypal.com/ncp/payment/FFR2MJ2JAWJT2',
+    2: 'https://www.paypal.com/ncp/payment/BWS97HR3VBGRL',
+    3: 'https://www.paypal.com/ncp/payment/AJ8ZQY4AC8VPA'
+  };
+  function payLink(){ return PAYPAL_LINKS[state.qty] || ''; }
 
   var demoVideo = document.getElementById('demoVideo');
   var demoFrame = document.getElementById('demoFrame');
@@ -638,23 +639,12 @@
     var payBtn = document.getElementById('payBtn');
     var payNote = document.getElementById('payNote');
     var successMsg = document.getElementById('successMsg');
-    var isBundle = state.qty > 1;
+    var payLinkNow = payLink();
     payBtn.style.display = 'inline-flex';
-    if (isBundle) {
-      /* Bundles have no PayPal link yet — never let a bundle order
-         pay through the single-pack link. Button is disabled. */
-      payBtn.classList.add('disabled');
-      payBtn.setAttribute('aria-disabled', 'true');
-      payBtn.removeAttribute('href');
-      payBtn.removeAttribute('target');
-      payBtn.textContent = 'PayPal payment for bundles — coming soon';
-      payNote.textContent = 'Online payment for the 2-pack and 3-pack bundles is coming soon. Your order is saved — we\'ll email your PayPal payment link to complete it.';
-      payNote.style.display = 'block';
-      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. Keep it with your details below — bundle payment isn\'t live yet, so your PayPal payment link follows by email to complete your order.';
-    } else if (PAYPAL_PAYMENT_LINK) {
+    if (payLinkNow) {
       payBtn.classList.remove('disabled');
       payBtn.removeAttribute('aria-disabled');
-      payBtn.setAttribute('href', PAYPAL_PAYMENT_LINK);
+      payBtn.setAttribute('href', payLinkNow);
       payBtn.setAttribute('target', '_blank');
       payBtn.innerHTML = 'Pay with PayPal — <span id="payBtnPrice">' + fmt(state.price) + '</span>';
       payNote.style.display = 'none';
@@ -680,17 +670,15 @@
       'City: ' + city + '\n' +
       'Address: ' + address + '\n' +
       (note ? 'Note: ' + note + '\n' : '') +
-      (isBundle
-        ? 'Payment: Bundle PayPal link coming soon — to be sent to the email above.'
-        : PAYPAL_PAYMENT_LINK
-          ? 'Payment: PayPal — ' + PAYPAL_PAYMENT_LINK
-          : 'Payment: PayPal link to be sent to the email above.');
+      (payLinkNow
+        ? 'Payment: PayPal — ' + payLinkNow
+        : 'Payment: PayPal link to be sent to the email above.');
     successBox.classList.add('show');
     successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   document.getElementById('payBtn').addEventListener('click', function(e){
-    if (!PAYPAL_PAYMENT_LINK || state.qty > 1) {
+    if (!payLink()) {
       e.preventDefault();
       document.getElementById('payNote').style.display = 'block';
     }
