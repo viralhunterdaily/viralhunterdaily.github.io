@@ -383,7 +383,7 @@
   <section id="bundles">
     <div class="sec-head">
       <h2>How many kitchens are you equipping?</h2>
-      <p>Just One is available now — the gift and family bundles are coming soon. Every chopper ships free within the USA, with delivery in 7–14 days.</p>
+      <p>Just One, One + One to Gift, or the Family Set. Every chopper ships free within the USA, with delivery in 7–14 days.</p>
     </div>
     <div class="bundles" role="group" aria-label="Bundle options">
       <button type="button" class="bundle selected" data-qty="1" data-price="24.99" data-label="1 × Vegetable Chopper 5-in-1">
@@ -392,21 +392,17 @@
         <span class="b-price">$24.99</span>
         <ul><li>1 chopper with 5 blades &amp; container</li><li>Free shipping within the USA · delivery in 7–14 days</li></ul>
       </button>
-      <button type="button" class="bundle is-soon" data-qty="2" data-price="44.99" data-label="2 × Vegetable Chopper 5-in-1" disabled="" aria-disabled="true">
-        <span class="tag tag-soon">Coming soon</span>
+      <button type="button" class="bundle" data-qty="2" data-price="44.99" data-label="2 × Vegetable Chopper 5-in-1">
         <h3>One + One to Gift</h3>
         <p class="per">Only $22.50 each</p>
         <span class="b-price">$44.99</span><span class="b-was">$49.98</span>
         <ul><li>2 choppers with 5 blades each</li><li>Save $4.99 vs. two singles</li><li>Free shipping within the USA · delivery in 7–14 days</li></ul>
-        <p class="soon-note">Coming soon — not yet available to order</p>
       </button>
-      <button type="button" class="bundle is-soon" data-qty="3" data-price="59.99" data-label="3 × Vegetable Chopper 5-in-1" disabled="" aria-disabled="true">
-        <span class="tag tag-soon">Coming soon</span>
+      <button type="button" class="bundle" data-qty="3" data-price="59.99" data-label="3 × Vegetable Chopper 5-in-1">
         <h3>The Family Set</h3>
         <p class="per">Only $20.00 each</p>
         <span class="b-price">$59.99</span><span class="b-was">$74.97</span>
         <ul><li>3 choppers with 5 blades each</li><li>Save $14.98 vs. three singles</li><li>One for every kitchen in the family</li><li>Free shipping within the USA · delivery in 7–14 days</li></ul>
-        <p class="soon-note">Coming soon — not yet available to order</p>
       </button>
     </div>
   </section>
@@ -507,7 +503,7 @@
         <div class="success" id="successBox" role="status">
           <h3>Order placed — thank you!</h3>
           <p id="successMsg">Your order code is <code id="orderCode">CHOP-0000</code>.</p>
-          <!-- PayPal: single pack (qty 1) pays via PAYPAL_LINKS[1] in the script below. Bundles (qty 2 & 3) have no link yet — their button is disabled as coming soon. -->
+          <!-- PayPal: each bundle pays via its own PAYPAL_LINKS entry in the script below. -->
           <a id="payBtn" class="btn btn-primary" href="#" style="width:100%;margin-bottom:12px"><span id="payBtnLabel">Pay with PayPal</span> — <span id="payBtnPrice">$24.99</span></a>
           <p id="payNote" style="display:none;margin:0 0 12px;font-size:.92rem">Your PayPal payment link is on its way to your email — keep your order code handy when you pay.</p>
           <div class="actions">
@@ -537,15 +533,14 @@
 (function(){
   /* ============================================================
      PAYPAL PAYMENT LINKS — per bundle quantity.
-     Single pack (1) is live. 2-pack and 3-pack have no link yet:
-     leave them empty and their Pay button stays disabled as
-     "coming soon" so the single-pack price can never be paid
-     for a bundle.
+     1 = single ($24.99), 2 = two ($44.99), 3 = three ($59.99).
+     paypalLinkForQty() returns the link for the selected bundle,
+     so a bundle is never charged the single-pack price.
      ============================================================ */
   var PAYPAL_LINKS = {
     1: 'https://www.paypal.com/ncp/payment/MWXM2APQ2VXXY',
-    2: '',
-    3: ''
+    2: 'https://www.paypal.com/ncp/payment/PV2HBE2RQ49SN',
+    3: 'https://www.paypal.com/ncp/payment/L2KCDJUU2M7GS'
   };
   function paypalLinkForQty(qty){ return PAYPAL_LINKS[qty] || ''; }
 
