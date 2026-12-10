@@ -396,14 +396,14 @@
         <span class="tag">Most popular</span>
         <h3>Two Kits</h3>
         <p class="per">Only $13.50 each</p>
-        <span class="b-price">$26.99</span><span class="b-was">$29.98</span><br><span class="coming-soon">PayPal link coming soon</span>
+        <span class="b-price">$26.99</span><span class="b-was">$29.98</span>
         <ul><li>2 magnetic eyelashes kits</li><li>Save $2.99 vs. two singles</li><li>A spare set — or one to gift</li><li>Free shipping — USA · UAE · Saudi</li></ul>
       </button>
       <button type="button" class="bundle" data-qty="3" data-price="36.99" data-label="3 × Magnetic Eyelashes Kits">
         <span class="tag">Best value</span>
         <h3>Three Kits</h3>
         <p class="per">Only $12.33 each</p>
-        <span class="b-price">$36.99</span><span class="b-was">$44.97</span><br><span class="coming-soon">PayPal link coming soon</span>
+        <span class="b-price">$36.99</span><span class="b-was">$44.97</span>
         <ul><li>3 magnetic eyelashes kits</li><li>Save $7.98 vs. three singles</li><li>One at home, one in your bag, one spare</li><li>Free shipping — USA · UAE · Saudi</li></ul>
       </button>
     </div>
@@ -539,16 +539,15 @@
 (function(){
   /* ============================================================
      PAYPAL PAYMENT LINKS — one link per bundle, keyed by kit
-     quantity. Only the single kit (qty 1, $14.99) has a live
-     link. The 2-kit and 3-kit bundles have no link yet, so they
-     stay empty: their purchase buttons are disabled and shown
-     as "coming soon", and the single-kit link is never offered
-     for a bundle order.
+     quantity: 1 = single ($14.99), 2 = two ($26.99),
+     3 = three ($36.99). currentPayLink() returns the link for
+     the selected bundle, so a bundle is never charged the
+     single-kit price.
      ============================================================ */
   var PAYPAL_PAYMENT_LINKS = {
     1: 'https://www.paypal.com/ncp/payment/CH8LS473CUEXQ',
-    2: '',
-    3: ''
+    2: 'https://www.paypal.com/ncp/payment/GZ3CS29SW9YMA',
+    3: 'https://www.paypal.com/ncp/payment/AVD96VDECA9RQ'
   };
   function currentPayLink(){
     return PAYPAL_PAYMENT_LINKS[state.qty] || '';
