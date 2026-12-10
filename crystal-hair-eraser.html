@@ -228,6 +228,7 @@
   .hero-grid > *{min-width:0}
   .gallery-main img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
   .thumbs button img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  @media(min-width:900px){.hero-grid.solo{grid-template-columns:1fr;grid-template-areas:"info"}.hero-grid.solo .hero-info{max-width:820px;margin:0 auto}}
   @media(max-width:899px){.hero-info{order:-1}}
 </style>
 </head>
