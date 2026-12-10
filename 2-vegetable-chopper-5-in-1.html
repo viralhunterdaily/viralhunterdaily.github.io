@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The 5-in-1 Vegetable Chopper — chop, dice and slice vegetables in seconds with 5 interchangeable blades. $24.99 with free shipping within the USA only, delivery in 7–14 days, PayPal Buyer Protection and 30-day returns.">
+<link rel="icon" href="data:,">
+<title>Vegetable Chopper 5-in-1 — $24.99, Free Shipping in the USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfcfa;
+    --surface:#ffffff;
+    --surface-2:#eef3ea;
+    --ink:#1d2619;
+    --ink-soft:#55624e;
+    --line:#dde5d6;
+    --leaf:#3c7a34;
+    --leaf-deep:#2c5c26;
+    --leaf-soft:#e9f2e2;
+    --flame:#d95d28;
+    --flame-deep:#bc4a1e;
+    --gold:#e9b44c;
+    --dark-band:#1e2b1a;
+    --dark-band-ink:#eef3e6;
+    --radius:18px;
+    --shadow:0 18px 40px -18px rgba(44,92,38,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141a12;
+      --surface:#1f281c;
+      --surface-2:#1a2217;
+      --ink:#eef3e6;
+      --ink-soft:#b3c2a6;
+      --line:#37452f;
+      --leaf:#8fc47e;
+      --leaf-deep:#a9d69a;
+      --leaf-soft:#26331f;
+      --flame:#ef8150;
+      --flame-deep:#f2946c;
+      --dark-band:#0d120b;
+      --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Manrope",sans-serif;line-height:1.12;margin:0}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea,a.btn{min-height:2.75rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Announcement */
+  .announce{background:var(--leaf-deep);color:#f2f8ec;text-align:center;font-size:.86rem;font-weight:700;letter-spacing:.02em;padding:9px 16px}
+  .announce span{opacity:.78;font-weight:600}
+  @media (prefers-color-scheme: dark){.announce{color:#131a10}}
+
+  /* Hero */
+  .hero{padding:34px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}}
+  .gallery-main{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface-2)}
+  .gallery-main img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .thumbs{display:flex;gap:10px;margin-top:12px}
+  .thumbs button{flex:1;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--surface-2);cursor:pointer;min-height:0}
+  .thumbs button img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .thumbs button.active{border-color:var(--flame)}
+  .thumbs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--leaf-soft);color:var(--leaf);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--leaf);display:inline-block}
+  h1{font-size:clamp(2rem,5.2vw,3.1rem);font-weight:800;margin:16px 0 12px}
+  h1 em{font-style:normal;color:var(--flame)}
+  .sub{font-size:1.08rem;color:var(--ink-soft);margin:0 0 20px;max-width:34rem}
+  .rating-line{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--ink-soft);font-weight:600;margin-bottom:18px}
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .price{font-family:"Bricolage Grotesque",sans-serif;font-size:2.3rem;font-weight:800}
+  .save-badge{background:var(--flame);color:#fff;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px}
+  .ship-note{font-size:.9rem;color:var(--ink-soft);margin:0 0 22px}
+  .ship-note strong{color:var(--leaf)}
+  .cta{display:flex;flex-direction:column;gap:10px}
+  @media(min-width:560px){.cta{flex-direction:row}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.02rem;border-radius:14px;padding:14px 26px;cursor:pointer;border:0;transition:transform .15s ease, background .15s ease;text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--flame);color:#fff;box-shadow:0 12px 24px -10px rgba(217,93,40,.55);flex:1}
+  .btn-primary:hover{background:var(--flame-deep)}
+  .btn-primary.is-disabled{background:#8a9a7e;color:#fff;box-shadow:none;cursor:not-allowed;opacity:.8;pointer-events:none}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .trust{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+  .trust svg{margin:0 auto 6px}
+  .trust b{display:block;color:var(--ink);font-size:.86rem}
+
+  /* Demo video */
+  .demo-video{padding:30px 0 4px;text-align:center}
+  .demo-video h2{font-size:clamp(1.5rem,3.2vw,2rem);margin-bottom:6px}
+  .demo-video p{color:var(--ink-soft);margin:0 auto 20px;max-width:32rem}
+  .demo-frame{margin:0 auto;max-width:360px;width:100%;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#000;line-height:0}
+  .demo-frame video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+  @media(min-width:700px){.demo-frame{max-width:380px}}
+  /* Demo video embedded in the hero, directly under title & price */
+  .demo-video--hero{padding:2px 0 20px;text-align:left}
+  .demo-video--hero .demo-frame{margin:0;max-width:320px}
+  .demo-video .demo-label{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;color:var(--ink);margin:0 0 10px;max-width:none}
+  @media(max-width:899px){.demo-video--hero .demo-frame{margin:0 auto}}
+
+  /* Risk-free band */
+  .riskfree{padding:40px 0 6px}
+  .risk-card{background:var(--leaf-soft);border:1.5px solid var(--leaf);border-radius:22px;padding:28px 26px;display:grid;gap:20px}
+  @media(min-width:820px){.risk-card{grid-template-columns:.85fr 1.15fr;align-items:center;padding:34px 38px}}
+  .risk-card h2{font-size:1.55rem;color:var(--ink)}
+  .risk-card p{color:var(--ink-soft);margin:8px 0 0}
+  .risk-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .risk-list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.95rem}
+  .risk-list svg{flex:0 0 auto;margin-top:2px}
+  .risk-list b{color:var(--ink)}
+
+  /* Pain strip */
+  .pain{padding:44px 0 6px}
+  .pain-card{background:var(--dark-band);color:var(--dark-band-ink);border-radius:22px;padding:30px 26px;display:grid;gap:22px}
+  @media(min-width:820px){.pain-card{grid-template-columns:.9fr 1.1fr;align-items:center;padding:38px 40px}}
+  .pain-card h2{font-size:1.6rem;color:#fff}
+  .pain-card p{color:#c3d2b6;margin:8px 0 0}
+  .pain-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .pain-list li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:.95rem}
+  .pain-list .x{color:#ff9d7a;font-weight:900}
+  .pain-list .check{color:#a9d69a;font-weight:900}
+
+  /* How it works */
+  section{padding:52px 0 6px}
+  .sec-head{max-width:640px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin-bottom:8px}
+  .sec-head p{color:var(--ink-soft);margin:0}
+  .steps{display:grid;gap:16px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .step img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .step-body{padding:18px 20px 20px}
+  .step-num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){.step-num{color:#16210f}}
+  .step h3{font-size:1.12rem;margin-bottom:6px}
+  .step p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+  /* Benefits */
+  .benefits{display:grid;gap:14px}
+  @media(min-width:700px){.benefits{grid-template-columns:1fr 1fr}}
+  .benefit{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .benefit .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--leaf-soft);display:flex;align-items:center;justify-content:center}
+  .benefit h3{font-size:1.05rem;margin-bottom:4px;font-family:"Manrope",sans-serif;font-weight:800}
+  .benefit p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+  /* Bundles */
+  .bundles{display:grid;gap:14px}
+  @media(min-width:820px){.bundles{grid-template-columns:repeat(3,1fr)}}
+  .bundle{position:relative;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 20px;cursor:pointer;font:inherit;color:inherit;width:100%}
+  .bundle:hover{border-color:var(--leaf)}
+  .bundle.selected{border-color:var(--flame);box-shadow:var(--shadow)}
+  .bundle .tag{position:absolute;top:-12px;right:16px;background:var(--flame);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .bundle h3{font-size:1.1rem;margin-bottom:2px}
+  .bundle .per{color:var(--ink-soft);font-size:.88rem;margin:0 0 12px}
+  .bundle .b-price{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;font-weight:800}
+  .bundle .b-was{color:var(--ink-soft);text-decoration:line-through;font-weight:600;margin-left:8px}
+  .bundle ul{margin:12px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--ink-soft);display:grid;gap:5px}
+  .bundle ul li::before{content:"✓ ";color:var(--leaf);font-weight:900}
+  .bundle:disabled,.bundle.is-soon{cursor:not-allowed;opacity:.6}
+  .bundle:disabled:hover,.bundle.is-soon:hover{border-color:var(--line)}
+  .bundle .tag-soon{background:var(--ink-soft);color:#fff}
+  .bundle .soon-note{margin:12px 0 0;font-weight:800;font-size:.88rem;color:var(--ink-soft);letter-spacing:.04em;text-transform:uppercase}
+
+  /* Specs */
+  .specs{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .specs div{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;font-size:.94rem}
+  .specs div:nth-child(odd){background:var(--surface-2)}
+  .specs dt{font-weight:800}
+  .specs dd{margin:0;color:var(--ink-soft);text-align:right}
+
+  /* FAQ */
+  .faq{display:grid;gap:10px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+  summary{font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--flame);font-weight:900}
+  details[open ] summary::after{content:"–"}
+  details p{margin:0 0 14px;color:var(--ink-soft);font-size:.95rem}
+
+  /* Order */
+  .order-grid{display:grid;gap:22px}
+  @media(min-width:900px){.order-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:14px}
+  form h3{font-size:1.25rem}
+  label{font-size:.86rem;font-weight:800;display:grid;gap:6px}
+  input,select,textarea{font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(233,180,76,.55);border-color:var(--gold)}
+  .two{display:grid;gap:14px}
+  @media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+  .summary{background:var(--dark-band);color:var(--dark-band-ink);border-radius:var(--radius);padding:24px}
+  .summary h3{color:#fff;font-size:1.25rem;margin-bottom:16px}
+  .summary .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:.95rem}
+  .summary .row span:first-child{color:#c3d2b6}
+  .summary .total{border-bottom:0;font-size:1.15rem;font-weight:900;color:#fff;padding-top:14px}
+  .summary .total span:first-child{color:#fff}
+  .summary .free{color:#a9d69a;font-weight:800}
+  .pay-note{font-size:.86rem;color:#c3d2b6;margin:14px 0 0}
+  .success{display:none;background:var(--leaf-soft);border:1.5px solid var(--leaf);border-radius:var(--radius);padding:22px;margin-top:22px}
+  .success.show{display:block}
+  .success h3{color:var(--leaf);margin-bottom:8px}
+  .success code{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-weight:800}
+  .success .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-small{padding:10px 18px;font-size:.92rem;min-height:2.75rem}
+  .err{color:#c0392b;font-size:.85rem;font-weight:700;display:none}
+  .err.show{display:block}
+  @media (prefers-color-scheme: dark){.err{color:#ff9d8a}}
+
+  footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 110px;color:var(--ink-soft);font-size:.88rem}
+  @media(min-width:900px){footer{padding-bottom:30px}}
+
+  /* Sticky buy bar */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(29,38,25,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sticky-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .sticky .sp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;white-space:nowrap}
+  .sticky .btn{flex:1}
+  @media(min-width:900px){.sticky{display:none}}
+</style>
+</head>
+<body>
+
+<div class="announce">FREE shipping within the USA only <span>· Delivery 7–14 days · PayPal Buyer Protection on every order · 30-day returns</span></div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="gallery-main"><img id="mainImg" src="chopper-hero.jpg" alt="Green 5-in-1 vegetable chopper mid-press, dicing a red onion into its clear container, with chillies and a bell pepper beside it"></div>
+        <div class="thumbs" role="group" aria-label="Product photos">
+          <button type="button" class="active" data-src="chopper-hero.jpg" data-alt="Green 5-in-1 vegetable chopper mid-press, dicing a red onion into its clear container, with chillies and a bell pepper beside it"><img src="chopper-hero.jpg" alt=""></button>
+          <button type="button" data-src="chopper-blades.jpg" data-alt="Hands lifting one of the green interchangeable dicing blades out of the clear container, over freshly diced onion"><img src="chopper-blades.jpg" alt=""></button>
+        </div>
+      </div>
+
+      <div>
+        <span class="pill"><i></i> 5 blades · one press · zero knife work</span>
+        <h1>Chop, dice &amp; slice <em>in seconds.</em></h1>
+        <p class="sub">One press of the lid and your onions, peppers, potatoes and cucumbers are cut into even pieces — straight into the container, with no board, no mess and no tears.</p>
+        <div class="rating-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--flame)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"></path></svg><span>The shortcut home cooks reach for every single day — salads, stir-fries, soups and meal prep</span></div>
+        <div class="price-row">
+          <span class="price" id="heroPrice">$24.99</span>
+          <span class="save-badge">FREE SHIPPING</span>
+        </div>
+        <p class="ship-note"><strong>Free shipping within the USA only</strong> · Delivery 7–14 days</p>
+        <div class="demo-video demo-video--hero" aria-label="Product demo video">
+          <p class="demo-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--flame)" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="var(--flame)" stroke-width="2"></circle><path d="M10 8.2v7.6L16.5 12z"></path></svg> Watch it in action — the demo video</p>
+          <div class="demo-frame">
+            <video autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" poster="chopper-demo-poster.jpg" aria-label="Demo video of the 5-in-1 vegetable chopper in use">
+              <source src="chopper-demo.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="#order">Get yours — <span class="cta-price">$24.99</span></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <b>PayPal Buyer Protection</b>Covered on every order
+          </div>
+          <div class="trust">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+            <b>30-day returns</b>Changed your mind? Easy
+          </div>
+          <div class="trust">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3V6a1 1 0 0 1 1-1h10v13"></path><path d="M14 9h4l3 4v5h-2"></path><circle cx="7.5" cy="18" r="1.8"></circle><circle cx="16.5" cy="18" r="1.8"></circle></svg>
+            <b>Free shipping</b>USA only · 7–14 days
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK-FREE -->
+  <div class="riskfree">
+    <div class="risk-card">
+      <div>
+        <h2>Kitchen upgrade — risk-free to buy</h2>
+        <p>Try it on your next meal prep. Your purchase is protected twice over, so there's nothing to lose by giving your knife a rest.</p>
+      </div>
+      <ul class="risk-list">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span><b>PayPal Buyer Protection.</b> You pay only through PayPal itself, and every order is covered by PayPal Buyer Protection.</span>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span><b>30-day returns.</b> Changed your mind, or it arrives damaged? You have 30 days to return it or get it replaced or refunded.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PAIN / PROMISE -->
+  <div class="pain">
+    <div class="pain-card">
+      <div>
+        <h2>Sound familiar?</h2>
+        <p>The cooking is the fun part. The chopping is where dinner goes to slow down.</p>
+      </div>
+      <ul class="pain-list">
+        <li><span class="x">✕</span><span>Ten minutes of knife work before the pan is even on the stove…</span></li>
+        <li><span class="x">✕</span><span>Onion tears, uneven chunks, and pieces scattered across the counter and floor.</span></li>
+        <li><span class="x">✕</span><span>One slip of the knife and dinner comes with a bandage.</span></li>
+        <li><span class="check">✓</span><span><strong>With the chopper:</strong> one press per vegetable, even pieces every time, and everything lands in the container — not on your counter.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>No power, no setup, no learning curve. If you can close a lid, you can use it.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <img src="chopper-blades.jpg" alt="A green interchangeable dicing blade being lifted out of the clear container">
+        <div class="step-body">
+          <span class="step-num">1</span>
+          <h3>Pick your blade</h3>
+          <p>Click in one of the 5 interchangeable blades — fine dice, coarse dice, slice, julienne or grate — depending on what tonight's recipe needs.</p>
+        </div>
+      </article>
+      <article class="step">
+        <img src="chopper-hero.jpg" alt="A red onion half on the chopper with the green lid coming down to press it through the blade">
+        <div class="step-body">
+          <span class="step-num">2</span>
+          <h3>Place it &amp; press</h3>
+          <p>Set the vegetable on the blade and press the lid down. One firm push cuts the whole piece at once — no sawing, no slipping.</p>
+        </div>
+      </article>
+      <article class="step">
+        <img src="chopper-blades.jpg" alt="The clear container full of evenly diced onion, ready to tip straight into the pan">
+        <div class="step-body">
+          <span class="step-num">3</span>
+          <h3>Done — it's in the box</h3>
+          <p>Every piece drops straight into the container, ready to tip into the pan or store in the fridge. Rinse the parts and you're finished.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section>
+    <div class="sec-head">
+      <h2>Why it earns its spot on the counter</h2>
+      <p>Five tools in one compact unit that lives where you cook.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></div>
+        <div><h3>5 blades, every cut</h3><p>Dice fine or coarse, slice, julienne and grate with one tool — onions, peppers, potatoes, carrots, cucumbers, cheese and more.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"></path><path d="m1 3 2-1h18l2 1v5H1V3z"></path><path d="M10 12h4"></path></svg></div>
+        <div><h3>The container catches it all</h3><p>Cut food falls straight into the clear container — no board to clear, no pieces on the floor, and leftovers can go right into the fridge.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></div>
+        <div><h3>Seconds, not minutes</h3><p>A whole onion diced in one press. Meal prep for the week stops being a project and becomes a few minutes at the counter.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 4 7 6.6 7 11a7 7 0 1 1-14 0c0-4.4 5-7 7-11z"></path><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"></path></svg></div>
+        <div><h3>Easy to clean</h3><p>The parts come apart in seconds and rinse clean under the tap — the included cleaning tool clears anything caught in the blades.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="bundles">
+    <div class="sec-head">
+      <h2>How many kitchens are you equipping?</h2>
+      <p>Just One is available now — the gift and family bundles are coming soon. Every chopper ships free within the USA, with delivery in 7–14 days.</p>
+    </div>
+    <div class="bundles" role="group" aria-label="Bundle options">
+      <button type="button" class="bundle selected" data-qty="1" data-price="24.99" data-label="1 × Vegetable Chopper 5-in-1">
+        <h3>Just One</h3>
+        <p class="per">For your own kitchen</p>
+        <span class="b-price">$24.99</span>
+        <ul><li>1 chopper with 5 blades &amp; container</li><li>Free shipping within the USA · delivery in 7–14 days</li></ul>
+      </button>
+      <button type="button" class="bundle is-soon" data-qty="2" data-price="44.99" data-label="2 × Vegetable Chopper 5-in-1" disabled="" aria-disabled="true">
+        <span class="tag tag-soon">Coming soon</span>
+        <h3>One + One to Gift</h3>
+        <p class="per">Only $22.50 each</p>
+        <span class="b-price">$44.99</span><span class="b-was">$49.98</span>
+        <ul><li>2 choppers with 5 blades each</li><li>Save $4.99 vs. two singles</li><li>Free shipping within the USA · delivery in 7–14 days</li></ul>
+        <p class="soon-note">Coming soon — not yet available to order</p>
+      </button>
+      <button type="button" class="bundle is-soon" data-qty="3" data-price="59.99" data-label="3 × Vegetable Chopper 5-in-1" disabled="" aria-disabled="true">
+        <span class="tag tag-soon">Coming soon</span>
+        <h3>The Family Set</h3>
+        <p class="per">Only $20.00 each</p>
+        <span class="b-price">$59.99</span><span class="b-was">$74.97</span>
+        <ul><li>3 choppers with 5 blades each</li><li>Save $14.98 vs. three singles</li><li>One for every kitchen in the family</li><li>Free shipping within the USA · delivery in 7–14 days</li></ul>
+        <p class="soon-note">Coming soon — not yet available to order</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section>
+    <div class="sec-head"><h2>Good to know</h2></div>
+    <dl class="specs">
+      <div><dt>Type</dt><dd>Manual vegetable chopper — no electricity needed</dd></div>
+      <div><dt>Blades</dt><dd>5 interchangeable stainless-steel blades: fine dice, coarse dice, slicer, julienne, grater</dd></div>
+      <div><dt>Container</dt><dd>Clear catch container with lid — cut, store, serve</dd></div>
+      <div><dt>Works on</dt><dd>Onions, potatoes, peppers, carrots, cucumbers, zucchini, cheese &amp; more</dd></div>
+      <div><dt>In the box</dt><dd>Chopper unit, 5 interchangeable blades, catch container &amp; cleaning tool</dd></div>
+      <div><dt>Shipping</dt><dd>Free within the USA only — delivery in 7–14 days</dd></div>
+      <div><dt>Returns</dt><dd>30 days, no fuss</dd></div>
+      <div><dt>Payment</dt><dd>PayPal — Buyer Protection included</dd></div>
+    </dl>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sec-head"><h2>Questions, answered</h2></div>
+    <div class="faq">
+      <details>
+        <summary>What can I cut with it?</summary>
+        <p>Onions, potatoes, bell peppers, carrots, cucumbers, zucchini, tomatoes, cheese and most firm fruits and vegetables. Swap the blade to dice, slice, julienne or grate — the container catches everything.</p>
+      </details>
+      <details>
+        <summary>Is it hard to press?</summary>
+        <p>No — place the vegetable flat-side down, centre it on the blade and press the lid with both hands. The lid's leverage does the cutting work for you, and the pusher plate inside the lid keeps your fingers well away from the blades.</p>
+      </details>
+      <details>
+        <summary>How do I clean it?</summary>
+        <p>The blades and container come apart in seconds. Rinse them under the tap or wash with warm soapy water, and use the included cleaning tool to clear anything caught between the blades.</p>
+      </details>
+      <details>
+        <summary>How long does delivery take?</summary>
+        <p>Shipping is free within the USA only. Orders are delivered in 7–14 days, with tracking.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Securely with PayPal, so your purchase is covered by PayPal Buyer Protection. Place your order below and you'll get the PayPal payment button right away — you only pay through PayPal itself, never by card on a random page.</p>
+      </details>
+      <details>
+        <summary>What if it arrives damaged, or I change my mind?</summary>
+        <p>Send us a photo within 30 days and we'll replace a damaged chopper or refund you — your choice. Unused choppers can also be returned within 30 days.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="sec-head">
+      <h2>Order your chopper</h2>
+      <p>Fill in your details and place the order — then pay securely on PayPal right away using the payment button. No payment is taken on this page.</p>
+    </div>
+    <div class="order-grid">
+      <form id="orderForm" novalidate="">
+        <h3>Delivery details</h3>
+        <div class="two">
+          <label>Full name
+            <input type="text" name="name" autocomplete="name" placeholder="e.g. Sarah Ahmed" required="">
+          </label>
+          <label>Email (for your PayPal link)
+            <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required="">
+          </label>
+        </div>
+        <div class="two">
+          <label>Country
+            <select name="country" id="countrySel" required="">
+              <option value="">Select country…</option>
+              <option>United States</option>
+            </select>
+          </label>
+          <label>City
+            <input type="text" name="city" autocomplete="address-level2" placeholder="Your city" required="">
+          </label>
+        </div>
+        <label>Full delivery address
+          <textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, apartment, postal code" required=""></textarea>
+        </label>
+        <label>Note (optional)
+          <input type="text" name="note" placeholder="Anything we should know? Delivery instructions, a second phone number…">
+        </label>
+        <p class="err" id="formErr">Please fill in your name, a valid email, country, city and address so we can deliver your chopper.</p>
+        <button type="submit" class="btn btn-primary" style="width:100%">Place my order — <span class="cta-price">$24.99</span></button>
+      </form>
+
+      <aside>
+        <div class="summary" aria-live="polite">
+          <h3>Your order</h3>
+          <div class="row"><span>Item</span><strong id="sumLabel">1 × Vegetable Chopper 5-in-1</strong></div>
+          <div class="row"><span>Shipping</span><span class="free">FREE — USA only</span></div>
+          <div class="row"><span>Delivery</span><span id="sumDelivery">7–14 days, tracked</span></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">$24.99</span></div>
+          <p class="pay-note">You pay nothing on this page. Place your order and pay securely on PayPal with the payment button — then your chopper is prepared and shipped. Covered by PayPal Buyer Protection and our 30-day returns.</p>
+        </div>
+        <div class="success" id="successBox" role="status">
+          <h3>Order placed — thank you!</h3>
+          <p id="successMsg">Your order code is <code id="orderCode">CHOP-0000</code>.</p>
+          <!-- PayPal: single pack (qty 1) pays via PAYPAL_LINKS[1] in the script below. Bundles (qty 2 & 3) have no link yet — their button is disabled as coming soon. -->
+          <a id="payBtn" class="btn btn-primary" href="#" style="width:100%;margin-bottom:12px"><span id="payBtnLabel">Pay with PayPal</span> — <span id="payBtnPrice">$24.99</span></a>
+          <p id="payNote" style="display:none;margin:0 0 12px;font-size:.92rem">Your PayPal payment link is on its way to your email — keep your order code handy when you pay.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost btn-small" id="copyBtn">Copy order details</button>
+            <button type="button" class="btn btn-ghost btn-small" id="dlBtn">Download order slip</button>
+          </div>
+          <p id="copyMsg" style="margin:10px 0 0;font-size:.88rem;font-weight:700;color:var(--leaf)"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Vegetable Chopper 5-in-1</strong> — chop, dice and slice in seconds, with the container catching every piece. Questions about an order? Reply to your order email and we'll help.</p>
+  </footer>
+</main>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky">
+  <div class="sticky-in">
+    <div><span class="sp cta-price">$24.99</span></div>
+    <a class="btn btn-primary" href="#order">Get yours</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ============================================================
+     PAYPAL PAYMENT LINKS — per bundle quantity.
+     Single pack (1) is live. 2-pack and 3-pack have no link yet:
+     leave them empty and their Pay button stays disabled as
+     "coming soon" so the single-pack price can never be paid
+     for a bundle.
+     ============================================================ */
+  var PAYPAL_LINKS = {
+    1: 'https://www.paypal.com/ncp/payment/MWXM2APQ2VXXY',
+    2: '',
+    3: ''
+  };
+  function paypalLinkForQty(qty){ return PAYPAL_LINKS[qty] || ''; }
+
+  var mainImg = document.getElementById('mainImg');
+  var thumbs = document.querySelectorAll('.thumbs button');
+  thumbs.forEach(function(b){
+    b.addEventListener('click', function(){
+      thumbs.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      mainImg.src = b.getAttribute('data-src');
+      mainImg.alt = b.getAttribute('data-alt');
+    });
+  });
+
+  var state = { qty: 1, price: 24.99, label: '1 × Vegetable Chopper 5-in-1' };
+  var heroPrice = document.getElementById('heroPrice');
+  var sumLabel = document.getElementById('sumLabel');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumDelivery = document.getElementById('sumDelivery');
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+  function render(){
+    heroPrice.textContent = fmt(state.price);
+    sumLabel.textContent = state.label;
+    sumTotal.textContent = fmt(state.price);
+    document.querySelectorAll('.cta-price').forEach(function(el){ el.textContent = fmt(state.price); });
+  }
+  document.querySelectorAll('.bundle').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.disabled || b.classList.contains('is-soon')) return;
+      document.querySelectorAll('.bundle').forEach(function(x){ x.classList.remove('selected'); });
+      b.classList.add('selected');
+      state.qty = parseInt(b.getAttribute('data-qty'), 10);
+      state.price = parseFloat(b.getAttribute('data-price'));
+      state.label = b.getAttribute('data-label');
+      render();
+    });
+  });
+  render();
+
+  var deliveryByCountry = {
+    'United States': '7–14 days, tracked'
+  };
+  var countrySel = document.getElementById('countrySel');
+  countrySel.addEventListener('change', function(){
+    var d = deliveryByCountry[countrySel.value];
+    sumDelivery.textContent = d ? d : '7–14 days, tracked';
+  });
+
+  var form = document.getElementById('orderForm');
+  var err = document.getElementById('formErr');
+  var successBox = document.getElementById('successBox');
+  var orderCodeEl = document.getElementById('orderCode');
+  var lastOrderText = '';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fd = new FormData(form);
+    var name = (fd.get('name') || '').toString().trim();
+    var email = (fd.get('email') || '').toString().trim();
+    var country = (fd.get('country') || '').toString().trim();
+    var city = (fd.get('city') || '').toString().trim();
+    var address = (fd.get('address') || '').toString().trim();
+    var note = (fd.get('note') || '').toString().trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !emailOk || !country || !city || !address) {
+      err.classList.add('show');
+      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    err.classList.remove('show');
+    var code = 'CHOP-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+    orderCodeEl.textContent = code;
+    var payBtn = document.getElementById('payBtn');
+    var payNote = document.getElementById('payNote');
+    var successMsg = document.getElementById('successMsg');
+    var payBtnLabel = document.getElementById('payBtnLabel');
+    var payBtnPriceEl = document.getElementById('payBtnPrice');
+    var currentPaypalLink = paypalLinkForQty(state.qty);
+    payBtnPriceEl.textContent = fmt(state.price);
+    if (currentPaypalLink) {
+      payBtn.classList.remove('is-disabled');
+      payBtn.removeAttribute('aria-disabled');
+      payBtn.setAttribute('href', currentPaypalLink);
+      payBtn.setAttribute('target', '_blank');
+      payBtn.setAttribute('rel', 'noopener');
+      if (payBtnLabel) payBtnLabel.textContent = 'Pay with PayPal';
+      payBtnPriceEl.style.display = '';
+      payNote.style.display = 'none';
+      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. Tap the PayPal button below to pay securely and complete your order.';
+    } else {
+      payBtn.classList.add('is-disabled');
+      payBtn.setAttribute('aria-disabled', 'true');
+      payBtn.removeAttribute('href');
+      payBtn.removeAttribute('target');
+      payBtn.removeAttribute('rel');
+      if (payBtnLabel) payBtnLabel.textContent = 'PayPal payment coming soon';
+      payBtnPriceEl.style.display = '';
+      payNote.textContent = 'Online payment for this bundle is coming soon — we have saved your order details. Please do not pay the single-pack price for a bundle; we will email you the correct payment link for this bundle as soon as it is ready.';
+      payNote.style.display = 'block';
+      successMsg.innerHTML = 'Your order code is <code>' + code + '</code>. This bundle is not available for online payment yet — see the note below.';
+    }
+    lastOrderText =
+      'VEGETABLE CHOPPER 5-IN-1 — ORDER\n' +
+      'Order code: ' + code + '\n' +
+      'Item: ' + state.label + '\n' +
+      'Total: ' + fmt(state.price) + ' (free shipping within the USA, delivery in 7–14 days)\n' +
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Country: ' + country + '\n' +
+      'City: ' + city + '\n' +
+      'Address: ' + address + '\n' +
+      (note ? 'Note: ' + note + '\n' : '') +
+      (currentPaypalLink
+        ? 'Payment: PayPal — ' + currentPaypalLink
+        : 'Payment: Coming soon for this bundle — correct PayPal link to be sent to the email above. Do not use the single-pack payment link for this bundle.');
+    successBox.classList.add('show');
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var msg = document.getElementById('copyMsg');
+    function done(){ msg.textContent = 'Copied — keep it safe with your order code.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastOrderText).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = lastOrderText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { msg.textContent = 'Copy failed — use the download button instead.'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var blob = new Blob([lastOrderText], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'vegetable-chopper-order.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  });
+})();
+</script>
+
+
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script></body></html>
