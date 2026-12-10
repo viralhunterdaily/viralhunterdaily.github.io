@@ -396,21 +396,17 @@
         <span class="b-price">$19.99</span><span class="b-was">$29.99</span>
         <ul><li>1 stainless steel aerator</li><li>Universal adapter + washers included</li><li>Free shipping</li></ul>
       </button>
-      <button type="button" class="bundle" data-qty="2" data-price="34.99" data-label="2 × 1080° Faucet Aerators" disabled="" aria-disabled="true" title="Coming soon — bundle payment link not available yet">
-        <span class="tag">Coming soon</span>
+      <button type="button" class="bundle" data-qty="2" data-price="34.99" data-label="2 × 1080° Faucet Aerators">
         <h3>Kitchen + Bathroom</h3>
         <p class="per">Only $17.50 each</p>
         <span class="b-price">$34.99</span><span class="b-was">$59.98</span>
         <ul><li>2 stainless steel aerators</li><li>Save $4.99 vs. two singles</li><li>Adapters + washers for both</li><li>Free shipping</li></ul>
-        <p class="coming-soon-note">Coming soon — not available to buy yet</p>
       </button>
-      <button type="button" class="bundle" data-qty="3" data-price="47.99" data-label="3 × 1080° Faucet Aerators" disabled="" aria-disabled="true" title="Coming soon — bundle payment link not available yet">
-        <span class="tag">Coming soon</span>
+      <button type="button" class="bundle" data-qty="3" data-price="47.99" data-label="3 × 1080° Faucet Aerators">
         <h3>Whole Home</h3>
         <p class="per">Only $16.00 each</p>
         <span class="b-price">$47.99</span><span class="b-was">$89.97</span>
         <ul><li>3 stainless steel aerators</li><li>Save $11.98 vs. three singles</li><li>Every sink upgraded</li><li>Free shipping</li></ul>
-        <p class="coming-soon-note">Coming soon — not available to buy yet</p>
       </button>
     </div>
   </section>
@@ -553,13 +549,17 @@
 <script>
 (function(){
   /* ============================================================
-     PAYPAL PAYMENT LINK — single pack only ($19.99).
-     This link charges the single-pack price, so it must only
-     ever be used when the single pack (qty 1) is selected.
-     Bundle payment links are not available yet; bundles are
-     disabled as "coming soon" and must never use this link.
+     PAYPAL PAYMENT LINKS — one per bundle: 1 = single ($19.99),
+     2 = two ($34.99), 3 = three ($47.99). payLink() returns the
+     link for the selected bundle, so a bundle can never be
+     charged the single-pack price.
      ============================================================ */
-  var PAYPAL_PAYMENT_LINK = 'https://www.paypal.com/ncp/payment/67Q7W48CDN48N';
+  var PAYPAL_LINKS = {
+    1: 'https://www.paypal.com/ncp/payment/67Q7W48CDN48N',
+    2: 'https://www.paypal.com/ncp/payment/MWSY5ZYPWTPK4',
+    3: 'https://www.paypal.com/ncp/payment/S2X4UCD2JRK3L'
+  };
+  function payLink(){ return PAYPAL_LINKS[state.qty] || ''; }
 
   var mainImg = document.getElementById('mainImg');
   var thumbs = document.querySelectorAll('.thumbs button');
@@ -619,13 +619,12 @@
   var payBtn = document.getElementById('payBtn');
   var payNote = document.getElementById('payNote');
   function syncPayBtn(){
-    if (state.qty === 1 && PAYPAL_PAYMENT_LINK) {
-      payBtn.setAttribute('href', PAYPAL_PAYMENT_LINK);
+    var link = payLink();
+    if (link) {
+      payBtn.setAttribute('href', link);
       payBtn.classList.remove('disabled');
       payBtn.removeAttribute('aria-disabled');
     } else {
-      /* Bundles have no payment link yet — never let the
-         single-pack link be used for a bundle purchase. */
       payBtn.removeAttribute('href');
       payBtn.classList.add('disabled');
       payBtn.setAttribute('aria-disabled', 'true');
@@ -633,10 +632,7 @@
   }
   syncPayBtn();
   payBtn.addEventListener('click', function(e){
-    if (state.qty !== 1) {
-      e.preventDefault();
-      payNote.textContent = 'Bundles are coming soon and are not available to buy yet — only the single pack ($19.99) can be ordered right now.';
-    } else if (!PAYPAL_PAYMENT_LINK) {
+    if (!payLink()) {
       e.preventDefault();
       payNote.textContent = 'Your PayPal payment link will be sent to the email on your order — keep your order code handy and pay there to complete your purchase.';
     }
@@ -658,14 +654,6 @@
       return;
     }
     err.classList.remove('show');
-    if (state.qty !== 1) {
-      /* Safety net: bundles are disabled as coming soon, so this
-         should never trigger — but a bundle must never be paid
-         for with the single-pack PayPal link. */
-      syncPayBtn();
-      payNote.textContent = 'Bundles are coming soon and are not available to buy yet — only the single pack ($19.99) can be ordered right now.';
-      return;
-    }
     var code = 'AERO-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString().slice(-4);
     orderCodeEl.textContent = code;
     document.getElementById('payBtnPrice').textContent = fmt(state.price);
@@ -682,8 +670,8 @@
       'City: ' + city + '\n' +
       'Address: ' + address + '\n' +
       (note ? 'Note: ' + note + '\n' : '') +
-      (PAYPAL_PAYMENT_LINK
-        ? 'Payment: PayPal — ' + PAYPAL_PAYMENT_LINK
+      (payLink()
+        ? 'Payment: PayPal — ' + payLink()
         : 'Payment: PayPal link to be sent to the email above.');
     successBox.classList.add('show');
     successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
